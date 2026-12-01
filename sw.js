@@ -1,5 +1,5 @@
 // Black Sheep offline support: app shell is cached, then refreshed in the background.
-const CACHE = 'black-sheep-v1';
+const CACHE = 'black-sheep-v2';
 const SHELL = ['./', 'index.html', 'bank.txt', 'manifest.webmanifest', 'icons/favicon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

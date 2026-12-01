@@ -14,10 +14,12 @@ Every prompt has dozens of right answers. Give one that is true but that hardly 
 
 ## What's in it
 
-- 97 hand-built prompts with full answer keys and rarity estimates, plus about 2,970 twist versions ("Starts with P", "Exactly 6 letters", "No letter E anywhere") for 3,000+ prompts in total
+- 97 hand-built prompts with 4,800+ valid answers and rarity estimates
+- Wrong answers are rejected with a "Not found" and a shake, and you keep guessing until time runs out
+- Close spellings get a "Did you mean" check, and plurals, doubled letters and small typos are accepted
+- A big 5 to 1 countdown in the last five seconds
 - The 3 nichest answers revealed after every prompt
-- Forgiving spelling: plurals, doubled letters and small typos are accepted, and near misses get a "Did you mean" check
-- Sets of 7 with auto next, a 30 second timer, streaks and a running flock of every sheep you have earned
+- Sets of 7 with auto next, streaks and a running flock of every sheep you have earned
 - Installable on your phone and playable offline
 
 ## Install it on your phone
@@ -45,6 +47,4 @@ Then open http://localhost:8000. Offline support only switches on over HTTPS.
 
 ## Adding questions
 
-Add a line to `bank.txt`. The number after each answer is the estimated percent of people who would give it. Twists are generated automatically from any prompt with 14 or more answers.
-
-Rarity numbers are estimates, not survey data.
+Add a line to `bank.txt`. The number after each answer is the estimated percent of people who would give it. Rarity numbers are estimates, not survey data.
