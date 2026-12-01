@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Endless trivia where the rarest valid answer wins. Follow the herd, or be the black sheep.">
+<meta name="theme-color" content="#72c6ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Black Sheep">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Black Sheep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a sunny farm game for friends
+   IDEA follow the herd or be the black sheep. Your answer is a sheep breaking from the flock. The rarer the answer, the further it runs, and the deepest cuts turn it gold
+   PICTURE the pasture: sky, hills, a fenced pen with the white flock, the field marked in metres, your sheep running out
+   COLOUR sky blue, grass green, wool white, black sheep, gold. Barn red for the main button
+   TYPE Rubik 900 display + DM Sans text
+   LAYOUT the first screen is the pasture: header, prompt card floating in the sky, field underneath. Result and the 3 farthest runs sit just below */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10131f);--muted:light-dark(#5e6b62,#9faca3);--ink:light-dark(#152018,#eef2ee);--line:light-dark(#e3e9e4,#262c3b);
+--sky1:light-dark(#72c6ff,#151d3d);--sky2:light-dark(#dcf2ff,#3b4479);--hill1:light-dark(#b3e09a,#2c4a3a);--hill2:light-dark(#8fcd75,#24402f);--tree:light-dark(#5aa64c,#1d3626);
+--g1:light-dark(#5cbb52,#2a6a33);--g2:light-dark(#52b049,#245e2c);--wood:#b5824c;--barn:#d6402b;
+--card:light-dark(#ffffff,#1a1f2e);--soft:light-dark(#f1f6f1,#232a3b);
+--herd:light-dark(#8d969c,#7d8893);--stray:#c08537;--wander:#4f7093;--black:light-dark(#18181d,#000000);--golden:#e5a300;--miss:light-dark(#c3cbd1,#4a5262)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:880px;margin:0 auto}
+.park{background:linear-gradient(var(--sky1),var(--sky2) 80%);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 14px)}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:8px;font:900 27px/1 Rubik,sans-serif;letter-spacing:-.02em;color:#fff;text-shadow:0 2px 0 rgba(0,40,80,.2)}
+.logo svg{width:44px;height:34px}
+.stats{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pill{background:rgba(255,255,255,.85);color:#152018;border-radius:999px;padding:6px 12px;font-size:14px;white-space:nowrap}
+.pill b{font:800 15px Rubik,sans-serif;font-variant-numeric:tabular-nums;margin-left:4px}
+.pill.gold{background:var(--golden);color:#fff}
+.iconbtn{background:rgba(255,255,255,.85);color:#152018;border:0;border-radius:999px;height:34px;padding:0 14px;cursor:pointer;font-weight:700;font-size:14px}
+.iconbtn:hover{background:#fff}
+.card{position:relative;z-index:2;background:var(--card);color:var(--ink);border-radius:24px;padding:clamp(18px,3.6vw,30px);margin-top:16px;box-shadow:0 10px 0 rgba(0,40,80,.10)}
+.meta{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.chip{display:inline-block;background:var(--soft);border-radius:999px;padding:4px 12px;font-weight:700;font-size:13px}
+.chip.ai{background:color-mix(in srgb,var(--wander) 16%,transparent);color:var(--wander)}
+.pips{display:flex;gap:5px;align-items:center}
+.pips i{width:14px;height:14px;border-radius:50%;background:var(--line);border:2px solid transparent}
+.pips i.now{background:none;border-color:var(--barn)}
+h1{font:900 clamp(28px,5.4vw,46px)/1.06 Rubik,sans-serif;letter-spacing:-.02em;margin:12px 0 14px}
+.twist{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;background:var(--golden);color:#fff;font:800 clamp(17px,2.6vw,21px)/1 Rubik,sans-serif;border-radius:12px;padding:9px 14px;margin:-4px 0 14px}
+.twist small{font:700 12px "DM Sans",sans-serif;opacity:.9}
+.timer{height:8px;border-radius:8px;background:var(--soft);overflow:hidden}
+.timer i{display:block;height:100%;width:100%;background:var(--barn);transform-origin:left}
+.timer.low i{background:#a8150a}
+form{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+#ans{flex:1 1 260px;font-size:18px;padding:13px 16px;border:2px solid var(--line);border-radius:14px;background:var(--bg);outline:none}
+#ans:focus{border-color:var(--ink)}
+.btn{position:relative;overflow:hidden;border:0;border-radius:14px;padding:0 22px;min-height:52px;font-weight:700;cursor:pointer;background:var(--ink);color:var(--bg)}
+.btn:hover{filter:brightness(1.12)}.btn:active{transform:translateY(1px)}
+.btn.go{background:var(--barn);color:#fff;font-size:17px}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn .fill{position:absolute;inset:0;background:rgba(255,255,255,.24);transform-origin:left;transform:scaleX(0)}
+.btn span{position:relative}
+.ask2 p{font-size:19px;margin:4px 0 0}
+.result{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 20px;align-items:center}
+.dist{font:900 clamp(54px,10vw,84px)/.9 Rubik,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.dist small{font-size:.4em;letter-spacing:0;margin-left:2px}
+.badge{display:inline-flex;gap:8px;align-items:center;border-radius:999px;padding:5px 13px 5px 6px;color:#fff;font:800 15px Rubik,sans-serif}
+.badge svg{width:26px;height:20px}
+.result p{margin:6px 0 0;font-size:17px}
+.ctrl{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.ctrl .btn{flex:1 1 auto}
+.ctrl .btn.ghost{flex:0 0 auto}
+.thinking{display:flex;gap:10px;align-items:center;margin-top:16px;color:var(--muted)}
+.thinking i{width:12px;height:12px;border-radius:50%;background:var(--barn);animation:hop .45s infinite alternate}
+@keyframes hop{to{transform:translateY(-6px)}}
+.fig{position:relative;height:clamp(240px,31vw,310px);margin-top:-30px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+svg text{font-family:Rubik,sans-serif}
+.after{padding-top:28px;padding-bottom:10px}
+.after h3,.below h3{font:900 24px/1.1 Rubik,sans-serif;letter-spacing:-.01em;margin:0 0 14px}
+.runs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rcard{border-radius:20px;padding:16px 18px;background:color-mix(in srgb,var(--golden) 13%,var(--bg));border:2px solid color-mix(in srgb,var(--golden) 55%,transparent);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:start}
+.rcard b{font:900 28px/1 Rubik,sans-serif;color:color-mix(in srgb,var(--golden) 78%,var(--ink));font-variant-numeric:tabular-nums}
+.rcard svg{width:42px;height:32px;grid-row:span 2}
+.rcard div{font-weight:700;font-size:18px;overflow-wrap:anywhere;grid-column:1}
+.rcard span{font-size:13px;color:var(--muted);grid-column:1/-1}
+.crowd{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.crowd>span{color:var(--muted);font-size:14px;margin-right:4px}
+.crowd b{font-weight:500;background:var(--soft);border-radius:999px;padding:5px 12px;font-size:15px}
+.crowd b em{font-style:normal;color:var(--muted);margin-left:6px;font-size:13px}
+details{margin-top:14px;background:var(--soft);border-radius:18px;padding:12px 18px}
+summary{cursor:pointer;font-weight:700}
+.keygrid{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.keygrid b{font-weight:500;font-size:14px;padding:3px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.sumgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px}
+.sumgrid div{background:var(--soft);border-radius:16px;padding:12px 14px}
+.sumgrid b{display:block;font:900 30px/1.1 Rubik,sans-serif;font-variant-numeric:tabular-nums}
+.sumgrid span{font-size:13px;color:var(--muted)}
+.below{padding-top:34px;padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;border-top:1px solid var(--line);padding-top:30px}
+.zones{display:grid;gap:8px;margin-top:12px}
+.zones div{display:grid;grid-template-columns:40px 120px minmax(0,1fr);gap:2px 10px;align-items:center;font-size:15px}
+.zones svg{width:40px;height:30px}
+.zones b{font:800 15px Rubik,sans-serif}
+.zones span{color:var(--muted);font-size:14px}
+.row{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row em{font-style:normal;color:var(--muted);font-size:13px}
+.row>span:last-child{font:800 16px Rubik,sans-serif;font-variant-numeric:tabular-nums}
+.row.me{font-weight:700}
+.note{font-size:14px;color:var(--muted)}
+.flock{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.flock div{background:var(--soft);border-radius:16px;padding:10px 4px 8px;text-align:center}
+.flock svg{width:46px;height:36px;display:block;margin:0 auto}
+.flock b{display:block;font:900 24px/1.1 Rubik,sans-serif;font-variant-numeric:tabular-nums}
+.flock span{font-size:13px;color:var(--muted)}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px;z-index:5}
+.sheet>div{background:var(--card);color:var(--ink);border-radius:22px;padding:22px;max-width:420px;width:100%}
+.sheet h3{font:900 22px Rubik,sans-serif;margin:0 0 12px}
+.opt{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.opt small{display:block;color:var(--muted)}
+.tog{width:52px;height:30px;border-radius:30px;border:0;background:var(--miss);position:relative;cursor:pointer;flex:none}
+.tog::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
+.tog[aria-pressed=true]{background:#3c9a3a}.tog[aria-pressed=true]::after{left:25px}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:6;max-width:calc(100% - 32px)}
+@media(max-width:640px){.runs,.cols{grid-template-columns:minmax(0,1fr)}.zones div{grid-template-columns:40px minmax(0,1fr)}.zones span{grid-column:2}.pill{padding:5px 10px;font-size:13px}.fig{margin-top:-18px}}
+@media(prefers-reduced-motion:reduce){.thinking i{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="park">
+  <div class="band"><div class="wrap">
+    <div class="bar">
+      <div class="logo"><svg viewBox="-22 -34 44 36" aria-hidden="true" id="logoSheep"></svg>Black Sheep</div>
+      <div class="stats">
+        <span class="pill">Score<b id="sScore">0</b></span>
+        <span class="pill" id="goldPill">Golden<b id="sGold">0</b></span>
+        <span class="pill">Streak<b id="sStreak">0</b></span>
+        <button class="iconbtn" id="installBtn" type="button" hidden>Install</button>
+        <button class="iconbtn" id="setBtn" type="button">Settings</button>
+      </div>
+    </div>
+    <section class="card" id="card" aria-live="polite">
+      <div class="meta"><span><span class="chip" id="cat">Loading</span> <span class="chip ai" id="aiTag" hidden>Fresh</span></span><div class="pips" id="pips" aria-label="This set"></div></div>
+      <h1 id="prompt">Rounding up the flock…</h1>
+      <div class="twist" id="twist" hidden></div>
+      <div id="askArea">
+        <div class="timer" id="timer"><i id="tfill"></i></div>
+        <form id="form" autocomplete="off">
+          <input id="ans" placeholder="Your rarest valid answer" maxlength="80" aria-label="Your answer" enterkeyhint="send">
+          <button class="btn go" id="go" type="submit">Let it run</button>
+          <button class="btn ghost" id="pass" type="button">Pass</button>
+        </form>
+      </div>
+      <div class="ask2" id="sugArea" hidden>
+        <p>Did you mean <b id="sugName"></b>?</p>
+        <div class="ctrl"><button class="btn go" id="sugYes" type="button">Yes, that one</button><button class="btn ghost" id="sugNo" type="button">No, keep mine</button></div>
+      </div>
+      <div class="thinking" id="judging" hidden><i></i><span>The shepherd is checking that one…</span></div>
+      <div id="resArea" hidden>
+        <div class="result">
+          <div class="dist" id="dist">0<small>m</small></div>
+          <div><span class="badge" id="badge"><svg viewBox="-22 -34 44 36" id="badgeSheep"></svg><span id="badgeTxt">Herd +10</span></span><p id="resLine"></p></div>
+        </div>
+      </div>
+      <div id="sumArea" hidden></div>
+      <div class="ctrl" id="ctrl" hidden>
+        <button class="btn" id="nextBtn" type="button"><span class="fill" id="nextFill"></span><span id="nextTxt">Next question</span></button>
+        <button class="btn ghost" id="holdBtn" type="button">Hold</button>
+      </div>
+    </section>
+  </div></div>
+  <div class="fig" id="fig"><svg id="svg" role="img" aria-label="A pasture. Your answer is a sheep that runs away from the flock. Rarer answers run further."></svg></div>
+</header>
+
+<section class="band after" id="after" hidden>
+  <div class="wrap">
+    <h3>The 3 sheep that ran farthest</h3>
+    <div class="runs" id="niche"></div>
+    <div class="crowd" id="crowd"></div>
+    <details id="keyBox"><summary id="keySum">Full answer key</summary><div class="keygrid" id="keyAll"></div></details>
+  </div>
+</section>
+
+<section class="band below">
+  <div class="wrap cols">
+    <div>
+      <h3>Follow the herd, or don't</h3>
+      <p>Every prompt has dozens of right answers. Give one that is true but that hardly anyone else would think of. Common answers stay with the flock. Rare ones break away and run, and the rarest turn gold. Some prompts come with a twist, like "Starts with P". You get 30 seconds and one answer. Close spellings get a "Did you mean" check. Made-up answers never leave the pen.</p>
+      <div class="zones" id="zones"></div>
+      <p class="note">Distances start from our estimate of how often people give each answer. As friends play, their real answers move the field, so a golden answer runs a little shorter every time someone else uses it.</p>
+    </div>
+    <div>
+      <h3>Your flock</h3>
+      <div class="flock" id="flock"></div>
+      <p class="note" id="flockLine"></p>
+      <div id="shepBox" hidden><h3 style="margin-top:28px">Shepherds</h3><div id="board"><p class="note">Loading players…</p></div></div>
+      <p class="note" id="aiNote"></p>
+      <p class="note" id="poolNote"></p>
+    </div>
+  </div>
+</section>
+
+<div class="sheet" id="sheet" hidden><div>
+  <h3>Settings</h3>
+  <div class="opt"><div>Auto next<small>Moves on by itself a few seconds after each answer.</small></div><button class="tog" id="tAuto" type="button" aria-pressed="true" aria-label="Auto next"></button></div>
+  <div class="opt"><div>Timer<small>30 seconds a prompt. Off for a relaxed game.</small></div><button class="tog" id="tTimer" type="button" aria-pressed="true" aria-label="Timer"></button></div>
+  <div class="opt"><div>Twists<small>Prompts like "Starts with P" or "Exactly 6 letters".</small></div><button class="tog" id="tTwist" type="button" aria-pressed="true" aria-label="Twists"></button></div>
+  <div class="opt" id="optAi"><div>Fresh questions from Claude<small>Mixes brand new prompts in so the game never runs out.</small></div><button class="tog" id="tAi" type="button" aria-pressed="true" aria-label="Fresh questions"></button></div>
+  <div class="opt"><div>Reset my run<small id="resetHint">Clears score and seen questions on this device.</small></div><button class="btn ghost" id="resetBtn" type="button" style="min-height:40px">Reset</button></div>
+  <div class="ctrl"><button class="btn" id="closeSheet" type="button">Done</button></div>
+</div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TIERS = [
+  {k:'golden', name:'Golden Sheep', pts:100, max:0.3, wool:'#f5c018', face:'#4a3410', line:'The golden sheep. Almost nobody says that.'},
+  {k:'black', name:'Black Sheep', pts:85, max:1.5, wool:'#26262c', face:'#111114', line:'Way off from the flock. Very few people say that.'},
+  {k:'wander', name:'Wanderer', pts:60, max:5, wool:'#b7c1c9', face:'#2f3438', line:'Out on its own. Not many people go there.'},
+  {k:'stray', name:'Stray', pts:30, max:15, wool:'#f0dfbf', face:'#3d2f25', line:'Wandered off a little. A few others followed.'},
+  {k:'herd', name:'Herd', pts:10, max:1e9, wool:'#fbfaf5', face:'#3a2f2a', line:'Stayed with the flock. Everyone says that one.'}
+];
+const tierOf = p => TIERS.find(t => p < t.max);
+const SET = 7, SECS = 30, PMAX = 40, PMIN = 0.002, AUTO_MS = 6500;
+const metres = p => Math.round(3 + 97 * Math.min(1, Math.max(0, Math.log10(PMAX / p) / Math.log10(PMAX / PMIN))));
+const LS = {
+  get(k, d){ try{ const v = localStorage.getItem('bsheep.'+k); return v ? JSON.parse(v) : d }catch(e){ return d } },
+  set(k, v){ try{ localStorage.setItem('bsheep.'+k, JSON.stringify(v)) }catch(e){} }
+};
+const use = n => (window.claude && window.claude.use) ? window.claude.use(n).catch(() => null) : Promise.resolve(null);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const col = k => `var(--${k})`;
+
+/* one sheep, facing right, feet at 0,0 */
+function sheep(wool, face, opt = {}){
+  const {id = '', x = 0, y = 0, s = 1, shadow = true, sparkle = false} = opt;
+  const line = wool === '#26262c' ? 'rgba(255,255,255,.22)' : 'rgba(0,0,0,.13)';
+  return `<g${id ? ` id="${id}"` : ''} transform="translate(${x} ${y}) scale(${s})">
+    ${shadow ? '<ellipse cx="0" cy="1" rx="17" ry="3.5" fill="#000" opacity=".16"/>' : ''}
+    <g${id ? ` id="${id}L"` : ''}><path d="M-10 -9V0M-4 -9V0M5 -9V0M10 -9V0" stroke="${face}" stroke-width="3.4" stroke-linecap="round"/></g>
+    <ellipse cx="0" cy="-15" rx="15" ry="9" fill="${wool}" stroke="${line}"/>
+    <circle cx="-11" cy="-18" r="6" fill="${wool}"/><circle cx="-4" cy="-22" r="7" fill="${wool}"/><circle cx="4" cy="-22" r="7" fill="${wool}"/><circle cx="10" cy="-18" r="6" fill="${wool}"/><circle cx="-13" cy="-12" r="5.5" fill="${wool}"/>
+    <ellipse cx="18" cy="-18" rx="5.2" ry="7" transform="rotate(25 18 -18)" fill="${face}"/>
+    <ellipse cx="13.5" cy="-23" rx="4.2" ry="1.8" transform="rotate(-25 13.5 -23)" fill="${face}"/>
+    <circle cx="15" cy="-25" r="3.6" fill="${wool}"/><circle cx="19.5" cy="-20" r="1.2" fill="#fff"/>
+    ${sparkle ? '<g fill="#fff"><path d="M-18 -30l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/><path d="M22 -34l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/><path d="M2 -38l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/></g>' : ''}
+  </g>`;
+}
+const tierSheep = (t, opt) => sheep(t.wool, t.face, {...opt, sparkle:opt.sparkle ?? t.k === 'golden'});
+
+/* ---------- answer matching ---------- */
+const hash = s => { let h = 5381; for (const c of s) h = ((h << 5) + h + c.charCodeAt(0)) >>> 0; return h.toString(36) };
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ').replace(/['\u2019`.]/g,'').replace(/[^a-z0-9]+/g,' ').trim().replace(/^(the|a|an) /,'').replace(/ /g,'');
+const key = s => norm(s);
+const squash = k => k.replace(/(.)\1+/g, '$1');
+const forms = k => { const f = k.length > 3 ? [k, k.replace(/s$/,''), k.replace(/es$/,''), k.replace(/ies$/,'y')] : [k]; return [...new Set([...f, ...f.map(squash)])] };
+const lev = (a, b) => {
+  if (Math.abs(a.length - b.length) > 3) return 9;
+  let prev = Array.from({length:b.length+1}, (_, i) => i);
+  for (let i = 1; i <= a.length; i++){
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j]+1, cur[j-1]+1, prev[j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[b.length];
+};
+const digits = s => s.replace(/\D/g,'');
+function build(cat, prompt, answers, ai){
+  const q = {id:(ai?'ai':'q') + hash(prompt), cat, prompt, ai:!!ai, answers:[], idx:new Map()};
+  answers.forEach(a => addAnswer(q, a.a, a.alt || [], a.p));
+  return q;
+}
+function addAnswer(q, name, alts, p){
+  const a = {a:name, names:[name, ...alts], p:Math.max(0.001, Math.min(60, +p || 0.05)), k:key(name)};
+  q.answers.push(a);
+  a.names.forEach(n => forms(key(n)).forEach(k => { if (k && !q.idx.has(k)) q.idx.set(k, a) }));
+  return a;
+}
+function parseBank(txt){
+  return txt.split('\n').map(l => l.trim()).filter(Boolean).map(l => {
+    const [cat, prompt, list] = l.split(' ~ ');
+    const answers = list.split(' | ').map(x => { const i = x.lastIndexOf('='); const names = x.slice(0, i).split('/'); return {a:names[0], alt:names.slice(1), p:parseFloat(x.slice(i+1))} });
+    return build(cat, prompt, answers);
+  });
+}
+/* sure match: exact, plural, doubled letters, or one small typo */
+function match(q, text){
+  const k = key(text); if (!k) return null;
+  for (const f of forms(k)) if (q.idx.has(f)) return q.idx.get(f);
+  let best = null, bd = 9;
+  for (const [ak, a] of q.idx){
+    if (digits(ak) !== digits(k)) continue;
+    const tol = k.length >= 9 ? 2 : k.length >= 4 ? 1 : 0;
+    if (!tol) continue;
+    const d = lev(k, ak);
+    if (d <= tol && d < bd){ bd = d; best = a }
+  }
+  return best;
+}
+/* close enough to ask "did you mean" */
+function suggest(q, text){
+  const k = key(text); if (k.length < 3) return null;
+  let best = null, bd = 9;
+  for (const [ak, a] of q.idx){
+    const tol = k.length >= 8 ? 3 : 2;
+    let d = lev(k, ak);
+    if (d > tol && k.length >= 4 && (ak.startsWith(k) || (ak.includes(k) && k.length >= 5))) d = tol;
+    if (d <= tol && d < bd){ bd = d; best = a }
+  }
+  return best;
+}
+
+/* ---------- twists: every big list spawns many more prompts ---------- */
+const letters = n => norm(n).replace(/[0-9]/g,'');
+const vowel = c => 'aeiou'.includes(c);
+const words = n => String(n).trim().split(/[\s-]+/).filter(Boolean).length;
+const TWISTS = [
+  ...'ABCDEFGHIJKLMNOPRSTUVWY'.split('').map(L => ({code:'s' + L, label:`Starts with ${L}`, test:n => letters(n)[0] === L.toLowerCase()})),
+  ...'ADEHKLMNORSTY'.split('').map(L => ({code:'e' + L, label:`Ends with ${L}`, test:n => letters(n).slice(-1) === L.toLowerCase()})),
+  ...'ZXQJKVWYFPBGH'.split('').map(L => ({code:'c' + L, label:`Has the letter ${L} in it`, test:n => letters(n).includes(L.toLowerCase())})),
+  ...'EAIOR'.split('').map(L => ({code:'x' + L, label:`No letter ${L} anywhere`, test:n => !letters(n).includes(L.toLowerCase())})),
+  ...[3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(N => ({code:'n' + N, label:`Exactly ${N} letters`, sub:'spaces do not count', test:n => letters(n).length === N})),
+  {code:'v1', label:'Starts with a vowel', test:n => vowel(letters(n)[0] || '')},
+  {code:'v2', label:'Ends with a vowel', test:n => vowel(letters(n).slice(-1))},
+  {code:'v3', label:'Starts and ends with a consonant', test:n => { const l = letters(n); return l && !vowel(l[0]) && !vowel(l.slice(-1)) }},
+  {code:'w1', label:'One word only', test:n => words(n) === 1},
+  {code:'w2', label:'Two words or more', test:n => words(n) >= 2},
+  {code:'d1', label:'Has a double letter', sub:'like the oo in moon', test:n => /([a-z])\1/.test(letters(n))},
+  {code:'d2', label:'Starts and ends with the same letter', test:n => { const l = letters(n); return l.length > 1 && l[0] === l.slice(-1) }},
+  {code:'h1', label:'Starts with A to F', test:n => /^[a-f]/.test(letters(n))},
+  {code:'h2', label:'Starts with G to M', test:n => /^[g-m]/.test(letters(n))},
+  {code:'h3', label:'Starts with N to S', test:n => /^[n-s]/.test(letters(n))},
+  {code:'h4', label:'Starts with T to Z', test:n => /^[t-z]/.test(letters(n))},
+  {code:'l1', label:'Short ones only', sub:'5 letters or fewer', test:n => letters(n).length <= 5},
+  {code:'l2', label:'Long ones only', sub:'10 letters or more', test:n => letters(n).length >= 10}
+];
+function twistsOf(base){
+  if (base.answers.length < 14) return [];
+  const out = [];
+  TWISTS.forEach(t => {
+    const sub = [];
+    base.answers.forEach(a => { const ok = a.names.filter(t.test); if (ok.length) sub.push({a:ok[0], alt:ok.slice(1), p:a.p}) });
+    if (sub.length < 8 || sub.length > base.answers.length - 3) return;
+    const tot = sub.reduce((s, x) => s + x.p, 0);
+    sub.forEach(x => x.p = x.p / tot * 92);
+    const q = build(base.cat, base.prompt, sub, base.ai);
+    q.id = base.id + '-' + t.code; q.twist = t; q.base = base;
+    out.push(q);
+  });
+  return out;
+}
+
+/* ---------- state ---------- */
+const freshRun = () => ({score:0, n:0, setNo:1, setQ:0, setScore:0, setRuns:[], streak:0, gold:0, bestM:0, best:null, tiers:{}});
+const inClaude = !!(window.claude && window.claude.use);
+const S = {
+  pool:[], byId:new Map(), aiQ:[], cur:null, phase:'load', t0:0, raf:0, anim:0, cd:null, last:null, flying:false,
+  run:Object.assign(freshRun(), LS.get('run', {})),
+  seen:new Set(LS.get('seen', [])), settings:Object.assign({timer:true, ai:true, auto:true, twist:true}, LS.get('settings', {})),
+  sample:null, db:null, user:null, uid:null, me:null, tally:{}, players:[], writeChain:Promise.resolve(), genBusy:false, aiOff:false,
+  scene:{m:null, tier:null, landed:false}
+};
+if (!Array.isArray(S.run.setRuns)) S.run.setRuns = [];
+const saveRun = () => { LS.set('run', S.run); LS.set('seen', [...S.seen].slice(-6000)) };
+function addBase(q){
+  if (!q || S.byId.has(q.id)) return false;
+  [q, ...twistsOf(q)].forEach(x => { if (!S.byId.has(x.id)){ S.byId.set(x.id, x); S.pool.push(x) } });
+  return true;
+}
+function effP(q, a){
+  const t = S.tally[q.id];
+  if (!t || t.total < 3) return a.p;
+  const share = (t.counts[a.k] || 0) / t.total * 100, w = t.total / (t.total + 12);
+  return Math.max(0.001, a.p * (1 - w) + share * w);
+}
+
+/* ---------- question flow ---------- */
+function pick(){
+  const wantAi = S.sample && S.settings.ai && !S.aiOff;
+  if (wantAi && S.aiQ.length && S.run.n % 3 === 2) return S.aiQ.shift();
+  const ok = q => !S.seen.has(q.id) && (S.settings.twist || !q.twist);
+  let fresh = S.pool.filter(ok);
+  if (!fresh.length){ S.seen = new Set(S.cur ? [S.cur.id] : []); fresh = S.pool.filter(ok); toast('You have seen every prompt. Reshuffling the flock.') }
+  const bases = fresh.filter(q => !q.twist), tw = fresh.filter(q => q.twist);
+  const from = (!S.settings.twist || !tw.length || (bases.length && Math.random() < .45)) ? (bases.length ? bases : fresh) : tw;
+  return from[Math.floor(Math.random() * from.length)];
+}
+function nextQ(){
+  stopCountdown();
+  if (S.run.setQ >= SET){ showSummary(); return }
+  const q = pick(); if (!q) return;
+  S.cur = q; S.seen.add(q.id); S.phase = 'ask'; saveRun();
+  if (S.aiQ.length < 2) genBatch();
+  $('cat').textContent = q.cat; $('aiTag').hidden = !q.ai;
+  $('prompt').textContent = q.prompt;
+  $('twist').hidden = !q.twist;
+  if (q.twist) $('twist').innerHTML = `Twist: ${esc(q.twist.label)}${q.twist.sub ? ` <small>(${esc(q.twist.sub)})</small>` : ''}`;
+  ['resArea', 'sumArea', 'ctrl', 'after', 'judging', 'sugArea'].forEach(i => $(i).hidden = true); $('askArea').hidden = false;
+  $('ans').value = ''; $('ans').disabled = false; $('go').disabled = false; $('pass').disabled = false;
+  $('timer').hidden = !S.settings.timer;
+  cancelAnimationFrame(S.anim); S.flying = false; S.scene = {m:null, tier:null, landed:false};
+  pips(); drawScene(); startTimer();
+  try { $('ans').focus({preventScroll:true}) } catch(e){}
+}
+function pips(){
+  const r = S.run.setRuns;
+  $('pips').innerHTML = Array.from({length:SET}, (_, i) => {
+    if (i < r.length){ const t = TIERS.find(x => x.k === r[i].k); return `<i style="background:${t ? t.wool : 'var(--miss)'};border-color:${t ? col(t.k) : 'var(--miss)'}"></i>` }
+    return `<i class="${i === r.length && S.phase === 'ask' ? 'now' : ''}"></i>`;
+  }).join('');
+}
+function startTimer(){
+  cancelAnimationFrame(S.raf);
+  if (!S.settings.timer) return;
+  S.t0 = performance.now();
+  const tick = now => {
+    if (S.phase !== 'ask') return;
+    const left = Math.max(0, 1 - (now - S.t0) / (SECS * 1000));
+    $('tfill').style.transform = `scaleX(${left})`;
+    $('timer').classList.toggle('low', left < .25);
+    if (left <= 0){ submit($('ans').value, true); return }
+    S.raf = requestAnimationFrame(tick);
+  };
+  S.raf = requestAnimationFrame(tick);
+}
+function askSuggest(a){
+  return new Promise(res => {
+    $('askArea').hidden = true; $('sugArea').hidden = false; $('sugName').textContent = a.a;
+    $('sugYes').onclick = () => { $('sugArea').hidden = true; res(true) };
+    $('sugNo').onclick = () => { $('sugArea').hidden = true; res(false) };
+    try { $('sugYes').focus({preventScroll:true}) } catch(e){}
+  });
+}
+
+async function submit(text, timeout){
+  if (S.phase !== 'ask') return;
+  S.phase = 'judge'; cancelAnimationFrame(S.raf);
+  $('ans').disabled = true; $('go').disabled = true; $('pass').disabled = true;
+  const q = S.cur; text = String(text || '').trim();
+  let a = null, why = '';
+  if (text){
+    a = match(q, text);
+    if (!a){ const s = suggest(q, text); if (s && await askSuggest(s)) a = s }
+    if (!a && q.base){ const b = match(q.base, text); if (b) why = `${b.a} fits the prompt but not the twist.` }
+    if (!a && !why && S.sample && !S.aiOff){
+      $('askArea').hidden = true; $('judging').hidden = false;
+      try {
+        const names = q.answers.slice().sort((x, y) => y.p - x.p).slice(0, 140).map(x => x.a);
+        const rule = q.twist ? ` The answer must also meet this rule: ${q.twist.label}${q.twist.sub ? ' (' + q.twist.sub + ')' : ''}.` : '';
+        const r = await S.sample.json(`You are the strict but fair referee for a trivia game where players try to give a valid answer that few others would think of.
+Prompt: "${q.prompt}".${rule}
+Player's answer: "${text}"
+Answers already in the key: ${names.join('; ')}
+Decide whether the player's answer is a factually correct answer to the prompt. Be generous with spelling mistakes, missing letters, phonetic spellings, abbreviations and common nicknames (for example "wale" for WALL-E). Reject jokes, vague answers, wrong facts and answers that only partly fit.
+If it is the same thing as an answer already in the key, set "canonical" to that exact key answer. Otherwise give its standard English name.
+Estimate "p": the percent of typical adult North American players who would give this as their answer (between 0.001 and 40).
+Reply with JSON only: {"valid": true or false, "canonical": "...", "p": number, "why": "max 12 words"}`, {modelTier:'quick'});
+        if (r && r.valid && typeof r.canonical === 'string' && r.canonical.trim()){
+          a = q.idx.get(key(r.canonical)) || match(q, r.canonical) || addAnswer(q, r.canonical.trim().slice(0, 60), [text], Math.min(40, +r.p || 0.05));
+          q.idx.set(key(text), a);
+        } else why = r && r.why ? String(r.why) : 'The shepherd did not accept it.';
+      } catch(e){
+        if (e && (e.code === 'not_granted' || e.code === 'capability_disabled' || e.code === 'sampling_disabled')) S.aiOff = true;
+        why = 'Not in the answer key, and the shepherd could not be reached.';
+      }
+      $('judging').hidden = true;
+    } else if (!a && !why) why = 'Not in our answer key.';
+  }
+  const p = a ? effP(q, a) : null, tier = a ? tierOf(p) : null, pts = tier ? tier.pts : 0, m = a ? metres(p) : 0;
+  const r = S.run;
+  r.score += pts; r.n++; r.setQ++; r.setScore += pts;
+  r.setRuns.push({k:tier ? tier.k : 'miss', m, a:a ? a.a : null});
+  r.streak = pts >= 60 ? r.streak + 1 : 0;
+  r.tiers = r.tiers || {}; r.tiers[tier ? tier.k : 'miss'] = (r.tiers[tier ? tier.k : 'miss'] || 0) + 1;
+  if (tier && tier.k === 'golden') r.gold++;
+  if (a && m > r.bestM){ r.bestM = m; r.best = {a:a.a, m, prompt:q.prompt} }
+  saveRun(); stats();
+  S.phase = 'reveal'; S.last = {a, p, tier, pts, m, text, why, timeout};
+  showResult(); record(q, a, pts);
+  run(a ? m : (text ? 1 : null), tier, startCountdown);
+}
+
+function showResult(){
+  const {a, tier, pts, text, why, timeout} = S.last, q = S.cur;
+  ['askArea', 'sugArea', 'judging'].forEach(i => $(i).hidden = true);
+  $('resArea').hidden = false; $('ctrl').hidden = false;
+  $('dist').innerHTML = a ? `<span id="distN">0</span><small>m</small>` : '0<small>m</small>';
+  $('dist').style.color = a ? (tier.k === 'herd' ? 'var(--muted)' : col(tier.k)) : 'var(--muted)';
+  $('badge').style.background = col(tier ? tier.k : 'miss');
+  const t = tier || TIERS[4];
+  $('badgeSheep').innerHTML = sheep(t.wool, t.face, {shadow:false});
+  $('badgeTxt').textContent = tier ? `${tier.name} +${pts}` : (text ? 'Stayed in the pen +0' : (timeout ? "Time's up +0" : 'Passed +0'));
+  $('resLine').innerHTML = a ? `<b>${esc(a.a)}.</b> ${esc(tier.line)}` : (text ? `<b>“${esc(text)}”</b> ${esc(why)}` : 'Your sheep stayed home this time.');
+  pips();
+  const sorted = q.answers.map(x => ({x, p:effP(q, x)})).map(o => ({...o, m:metres(o.p)})).sort((u, v) => v.m - u.m || u.p - v.p);
+  $('niche').innerHTML = sorted.slice(0, 3).map(({x, p, m}) => { const tt = tierOf(p); return `<div class="rcard"><b>${m} m</b><svg viewBox="-22 -38 46 40">${tierSheep(tt, {shadow:false})}</svg><div>${esc(x.a)}${x === a ? ' (you!)' : ''}</div><span>${esc(tt.name)}, ${esc(oneIn(p))}</span></div>` }).join('');
+  $('crowd').innerHTML = '<span>Where the herd went</span>' + sorted.slice(-4).reverse().map(({x, m}) => `<b>${esc(x.a)}<em>${m} m</em></b>`).join('');
+  $('keySum').textContent = `See all ${q.answers.length} valid answers`;
+  $('keyAll').innerHTML = q.answers.slice().sort((x, y) => x.a.localeCompare(y.a)).map(x => `<b>${esc(x.a)}</b>`).join('');
+  $('keyBox').open = false; $('after').hidden = false;
+  $('nextTxt').textContent = S.run.setQ >= SET ? 'See the set' : 'Next question';
+}
+function oneIn(p){ const n = 100 / p; if (n < 1.6) return 'most people say it'; const r = n < 100 ? Math.round(n) : Number(n.toPrecision(2)); return 'about 1 in ' + r.toLocaleString('en-CA') }
+
+function showSummary(){
+  S.phase = 'summary'; cancelAnimationFrame(S.raf);
+  const r = S.run, far = r.setRuns.reduce((b, t) => t.a && t.m > (b ? b.m : -1) ? t : b, null);
+  const golds = r.setRuns.filter(t => t.k === 'golden').length, blacks = r.setRuns.filter(t => t.k === 'black').length;
+  $('cat').textContent = `Set ${r.setNo} done`; $('aiTag').hidden = true; $('twist').hidden = true;
+  $('prompt').textContent = golds >= 2 ? 'A golden flock. Nobody thinks like you.' : r.setScore >= 400 ? 'Proper black sheep energy.' : r.setScore >= 250 ? 'Some strays. Run further.' : 'Too much herd. Think sideways.';
+  ['askArea', 'resArea', 'after', 'sugArea', 'judging'].forEach(i => $(i).hidden = true);
+  $('sumArea').innerHTML = `<div class="sumgrid"><div><b>${r.setScore}</b><span>points this set, of ${SET * 100}</span></div><div><b>${golds} + ${blacks}</b><span>golden and black sheep</span></div><div><b>${far ? far.m + ' m' : '0 m'}</b><span>${far ? 'farthest: ' + esc(far.a) : 'nobody left the pen'}</span></div></div>`;
+  $('sumArea').innerHTML += '<div class="ctrl"><button class="btn ghost" id="shareBtn" type="button">Share this set</button></div>';
+  $('shareBtn').onclick = () => shareSet(r.setNo, r.setScore, golds, blacks, far);
+  $('sumArea').hidden = false; $('ctrl').hidden = false; $('nextTxt').textContent = 'Next set';
+  S.scene = {m:null, tier:null, landed:false}; drawScene();
+  startCountdown();
+}
+async function shareSet(no, score, golds, blacks, far){
+  if (S.cd && !S.cd.held) hold();
+  const text = `Black Sheep, set ${no}: ${score} of ${SET * 100} points, ${golds} golden and ${blacks} black sheep.${far ? ` Farthest run: ${far.a}, ${far.m} m.` : ''} Can you think less like the herd?`;
+  const url = /^https?:/.test(location.href) && !inClaude ? location.href.split('#')[0] : '';
+  try { if (navigator.share){ await navigator.share({title:'Black Sheep', text, url:url || undefined}); return } } catch(e){ if (e && e.name === 'AbortError') return }
+  try { await navigator.clipboard.writeText(url ? text + ' ' + url : text); toast('Copied. Paste it to your friends.') } catch(e){ toast(text) }
+}
+function nextSet(){ const r = S.run; r.setNo++; r.setQ = 0; r.setScore = 0; r.setRuns = []; saveRun(); nextQ() }
+
+/* ---------- auto next ---------- */
+function startCountdown(from = 0){
+  stopCountdown();
+  $('holdBtn').hidden = !S.settings.auto; $('holdBtn').textContent = 'Hold';
+  if (!S.settings.auto) return;
+  const dur = S.phase === 'summary' ? AUTO_MS + 2500 : AUTO_MS;
+  S.cd = {t0:performance.now() - from * dur, held:false, f:from};
+  const tick = now => {
+    if (!S.cd || S.cd.held) return;
+    const f = S.cd.f = Math.min(1, (now - S.cd.t0) / dur);
+    $('nextFill').style.transform = `scaleX(${f})`;
+    if (f >= 1){ advance(); return }
+    S.cd.raf = requestAnimationFrame(tick);
+  };
+  S.cd.raf = requestAnimationFrame(tick);
+}
+function stopCountdown(){ if (S.cd) cancelAnimationFrame(S.cd.raf); S.cd = null; $('nextFill').style.transform = 'scaleX(0)' }
+function hold(){
+  if (!S.cd){ startCountdown(); return }
+  if (S.cd.held){ const f = S.cd.f; startCountdown(f) }
+  else { S.cd.held = true; cancelAnimationFrame(S.cd.raf); $('holdBtn').textContent = 'Resume' }
+}
+function advance(){ if (S.flying) return; if (S.phase === 'summary') nextSet(); else if (S.phase === 'reveal') nextQ() }
+
+/* ---------- the pasture ---------- */
+let G = {};
+function drawScene(){
+  const svg = $('svg'), W = svg.clientWidth, H = svg.clientHeight; if (!W || !H) return;
+  const hz = Math.round(H * .34), gy = H - 44, penR = W < 520 ? 100 : 175, xEnd = W - 28;
+  const xm = m => penR + 22 + (xEnd - penR - 22) * m / 100;
+  G = {W, H, hz, gy, penR, xm};
+  let s = 7, o = '';
+  const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+  o += `<path d="M0 ${hz + 4} C ${W * .18} ${hz - 40}, ${W * .34} ${hz - 34}, ${W * .5} ${hz - 6} S ${W * .82} ${hz - 46}, ${W} ${hz - 14} V ${hz + 10} H 0Z" fill="var(--hill1)"/>`;
+  for (let i = 0; i < Math.round(W / 50); i++){
+    const tx = rnd() * W, ts = 9 + rnd() * 12, ty = hz - 6 - rnd() * 18;
+    o += `<rect x="${tx - 1.5}" y="${ty}" width="3" height="${ts}" fill="var(--tree)"/><circle cx="${tx}" cy="${ty - ts * .3}" r="${ts * .75}" fill="var(--tree)"/>`;
+  }
+  o += `<path d="M0 ${hz + 10} C ${W * .3} ${hz - 14}, ${W * .6} ${hz + 18}, ${W} ${hz} V ${hz + 22} H 0Z" fill="var(--hill2)"/>`;
+  o += `<rect x="0" y="${hz + 14}" width="${W}" height="${H - hz}" fill="var(--g1)"/>`;
+  for (let i = 0; i < 10; i += 2) o += `<rect x="${xm(i * 10)}" y="${hz + 14}" width="${xm((i + 1) * 10) - xm(i * 10)}" height="${H - hz}" fill="var(--g2)"/>`;
+  for (let i = 0; i < W / 9; i++){ const fx = rnd() * W, fy = hz + 24 + rnd() * (H - hz - 30); o += `<circle cx="${fx}" cy="${fy}" r="1.6" fill="${rnd() < .5 ? '#fff' : '#ffe14d'}" opacity=".8"/>` }
+  const step = W < 520 ? 25 : 10;
+  for (let m = step; m <= 100; m += step) o += `<text x="${xm(m)}" y="${gy + 26}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" opacity=".8">${m}${m === 100 ? ' m' : ''}</text>`;
+  const b = [15, 5, 1.5, 0.3].map(metres), ks = ['stray', 'wander', 'black', 'golden'];
+  b.forEach((m, i) => {
+    const fx = xm(m), t = TIERS.find(x => x.k === ks[i]);
+    o += `<line x1="${fx}" x2="${fx}" y1="${gy - 46}" y2="${gy + 6}" stroke="var(--wood)" stroke-width="3" stroke-linecap="round"/><path d="M${fx + 1} ${gy - 46} l18 6 l-18 6z" fill="${col(t.k)}"/>`;
+    const nx = i < 3 ? xm(b[i + 1]) : xEnd + 28;
+    if (nx - fx > 80) o += `<text x="${fx + 5}" y="${gy - 52}" font-size="13" font-weight="800" fill="#fff" stroke="rgba(0,40,20,.4)" stroke-width="3" paint-order="stroke">${t.name}</text>`;
+  });
+  /* pen and the flock */
+  const fy0 = gy - 30;
+  const nF = W < 520 ? 4 : 6;
+  for (let i = 0; i < nF; i++){ const sx = 24 + (penR - 56) * (i / (nF - 1)) + (rnd() - .5) * 10, sy = fy0 + 4 + (i % 2) * 14 + rnd() * 6; o += sheep('#fbfaf5', '#3a2f2a', {x:sx, y:sy, s:.8 + rnd() * .12, shadow:true}) }
+  for (let px = 6; px <= penR; px += 18) o += `<rect x="${px - 2}" y="${gy - 30}" width="4" height="40" rx="1.5" fill="var(--wood)"/>`;
+  o += `<rect x="4" y="${gy - 24}" width="${penR - 2}" height="4" rx="2" fill="var(--wood)"/><rect x="4" y="${gy - 10}" width="${penR - 2}" height="4" rx="2" fill="var(--wood)"/>`;
+  /* this set's earlier runners */
+  const runs = S.run.setRuns, live = S.phase === 'reveal' ? runs.length - 1 : runs.length;
+  runs.forEach((t, i) => { if (i < live && t.a){ const tt = TIERS.find(x => x.k === t.k); o += tierSheep(tt, {x:xm(t.m), y:gy - 4 - (i % 3) * 7, s:.55, sparkle:false}) } });
+  /* your sheep */
+  const tier = S.scene.tier || TIERS[4], landed = S.scene.landed && S.scene.m != null;
+  const sx = landed ? xm(S.scene.m) : penR + 6;
+  o += tierSheep(tier, {id:'me', x:sx, y:gy + 2, s:1.05, sparkle:landed && tier.k === 'golden'});
+  if (landed && S.last && S.last.a){
+    const lx = Math.min(W - 40, Math.max(40, sx));
+    o += `<g><rect x="${lx - 34}" y="${gy - 108}" width="68" height="28" rx="14" fill="#fff"/><text x="${lx}" y="${gy - 88}" text-anchor="middle" font-size="16" font-weight="900" fill="${tier.k === 'herd' ? '#5e6b62' : col(tier.k)}">${S.scene.m} m</text><path d="M${lx - 5} ${gy - 80.5} l5 6 l5 -6z" fill="#fff"/></g>`;
+  }
+  svg.innerHTML = o;
+}
+const ro = new ResizeObserver(() => { if (!S.flying) drawScene() }); ro.observe($('fig'));
+
+function run(m, tier, done){
+  cancelAnimationFrame(S.anim);
+  S.scene = {m, tier:tier || TIERS[4], landed:false}; drawScene();
+  if (m == null){ done && done(); return }
+  const {gy, xm, penR} = G, me = $('me'), legs = $('meL');
+  const xs = penR + 6, xl = xm(m), dur = 500 + m * 16;
+  const finish = () => { S.flying = false; S.scene.landed = true; drawScene(); const n = $('distN'); if (n) n.textContent = m; done && done() };
+  if (reduce){ finish(); return }
+  S.flying = true;
+  const t0 = performance.now();
+  const step = now => {
+    const e = now - t0, t = Math.min(1, e / dur), ease = 1 - (1 - t) ** 2;
+    const x = xs + (xl - xs) * ease, hop = Math.abs(Math.sin(e / 75)) * (5 * (1 - t) + 1.5);
+    me.setAttribute('transform', `translate(${x} ${gy + 2 - hop}) scale(1.05)`);
+    legs.setAttribute('transform', `skewX(${Math.sin(e / 55) * 28 * (1 - t * .7)})`);
+    const n = $('distN'); if (n) n.textContent = Math.round(m * ease);
+    if (t < 1) S.anim = requestAnimationFrame(step); else finish();
+  };
+  S.anim = requestAnimationFrame(step);
+}
+
+/* ---------- header + rules ---------- */
+function stats(){
+  $('sScore').textContent = S.run.score.toLocaleString('en-CA');
+  $('sGold').textContent = S.run.gold; $('goldPill').classList.toggle('gold', S.run.gold > 0);
+  $('sStreak').textContent = S.run.streak;
+  renderFlock();
+}
+function renderFlock(){
+  const t = S.run.tiers || {}, r = S.run;
+  $('flock').innerHTML = [...TIERS].reverse().map(x => `<div><svg viewBox="-22 -38 46 40">${tierSheep(x, {shadow:false})}</svg><b>${t[x.k] || 0}</b><span>${x.name.replace(' Sheep', '')}</span></div>`).join('');
+  $('flockLine').textContent = r.n ? `${r.n} answer${r.n === 1 ? '' : 's'}, ${Math.round(r.score / r.n)} points on average.${r.best ? ` Farthest run: ${r.best.a}, ${r.best.m} m.` : ''}` : 'Every answer adds a sheep to your flock.';
+}
+function zones(){
+  const b = [15, 5, 1.5, 0.3].map(metres);
+  const rng = [`under ${b[0]} m`, `${b[0]} to ${b[1]} m`, `${b[1]} to ${b[2]} m`, `${b[2]} to ${b[3]} m`, `${b[3]} m and beyond`];
+  $('zones').innerHTML = [...TIERS].reverse().map((t, i) => `<div><svg viewBox="-22 -38 46 40">${tierSheep(t, {shadow:false})}</svg><b>${t.name}</b><span>${t.pts} points, runs ${rng[i]}</span></div>`).join('');
+  $('logoSheep').innerHTML = sheep('#26262c', '#111114', {shadow:false});
+}
+let toastT = 0;
+function toast(msg){ const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 3200) }
+function poolNote(){
+  const bases = S.pool.filter(q => !q.twist).length;
+  $('poolNote').textContent = `${S.pool.length.toLocaleString('en-CA')} prompts in the flock right now: ${bases} main prompts and ${(S.pool.length - bases).toLocaleString('en-CA')} twists.`;
+}
+
+/* ---------- Claude: fresh questions ---------- */
+async function genBatch(){
+  if (!S.sample || !S.settings.ai || S.aiOff || S.genBusy) return;
+  S.genBusy = true;
+  const cats = ['Food and drink', 'Film', 'TV', 'Music', 'Sport, including soccer and hockey', 'Geography', 'History', 'Science and nature', 'Language and words', 'Everyday life', 'Canada', 'Italy', 'Art and books', 'Technology and brands', 'Animals'];
+  const pickC = cats.sort(() => Math.random() - .5).slice(0, 3);
+  const avoid = [...new Set(S.pool.map(q => q.prompt))].slice(-180).join(' / ');
+  try {
+    const out = await S.sample.json(`Write 3 new prompts for "Black Sheep", a trivia game where players try to give a VALID answer that as FEW other people as possible would think of.
+Use these categories, one each: ${pickC.join(', ')}.
+Rules for prompts: start with "Name a" or "Name an" or "Name one of". Each must have at least 30 valid answers with a clear factual right or wrong boundary (no opinions, no "best"). Facts must be stable over time. Make them fun for a group of friends.
+Do not repeat or closely copy any of these existing prompts: ${avoid}
+For each prompt give an answer key of 35 to 60 valid answers. For each answer estimate "p", the percent of typical adult North American players who would give it as their answer: popular answers 8 to 35, then a long tail, and at least 8 genuinely obscure but correct answers between 0.002 and 0.1. Put common alternative spellings or short forms in "alt".
+Reply with JSON only, an array: [{"cat":"Food","prompt":"Name a ...","answers":[{"a":"Name","alt":["..."],"p":12.5}]}]`, {modelTier:'default', cache:false});
+    (Array.isArray(out) ? out : []).forEach(o => {
+      if (!o || typeof o.prompt !== 'string' || !Array.isArray(o.answers)) return;
+      const answers = o.answers.filter(x => x && typeof x.a === 'string' && x.a.trim()).map(x => ({a:x.a.trim().slice(0, 60), alt:Array.isArray(x.alt) ? x.alt.filter(y => typeof y === 'string').slice(0, 6) : [], p:+x.p}));
+      if (answers.length < 15) return;
+      const q = build(String(o.cat || 'Fresh').slice(0, 24), o.prompt.trim().slice(0, 140), answers, true);
+      if (addBase(q)){
+        S.aiQ.push(q);
+        const cache = LS.get('ai', []); cache.push(slim(q)); LS.set('ai', cache.slice(-150));
+        if (S.db && S.canWrite !== false) S.db.doc('bank/' + q.id).set(slim(q)).catch(() => { S.canWrite = false });
+      }
+    });
+    poolNote();
+  } catch(e){
+    if (e && (e.code === 'not_granted' || e.code === 'capability_disabled' || e.code === 'sampling_disabled')){ S.aiOff = true; aiNote() }
+  }
+  S.genBusy = false;
+}
+const slim = q => ({cat:q.cat, prompt:q.prompt, answers:q.answers.slice(0, 80).map(a => ({a:a.a, p:a.p, alt:a.names.slice(1, 5)}))});
+function aiNote(){
+  if (!inClaude){ $('aiNote').textContent = 'Works offline. Claude-written prompts, the answer checker and the shared leaderboard live in the Claude version.'; $('optAi').hidden = true; return }
+  $('aiNote').textContent = S.sample && !S.aiOff ? (S.settings.ai ? 'Fresh questions are on. Claude writes new prompts in the background and checks answers that are not in the key.' : 'Fresh questions are off. Turn them on in Settings for an endless supply.') : 'Open this signed in to Claude to unlock fresh questions and the answer checker. The built-in flock still plays.';
+  $('optAi').hidden = !S.sample || S.aiOff;
+}
+
+/* ---------- shared tallies + leaderboard ---------- */
+function record(q, a, pts){
+  if (!S.db || !S.uid || S.canWrite === false) return;
+  S.writeChain = S.writeChain.then(async () => {
+    if (!S.me){
+      const snap = await S.db.doc('players/' + S.uid).get();
+      S.me = snap.exists ? {ans:{}, pts:0, n:0, ...snap.data()} : {ans:{}, pts:0, n:0};
+      if (!snap.exists) await S.db.doc('players/' + S.uid).set(S.me);
+    }
+    S.me.pts = (S.me.pts || 0) + pts; S.me.n = (S.me.n || 0) + 1;
+    S.me.gold = (S.me.gold || 0) + (pts === 100 ? 1 : 0);
+    const body = {pts:S.me.pts, n:S.me.n, gold:S.me.gold, t:Date.now()};
+    if (a) body.ans = {[q.id]:a.k};
+    await S.db.doc('players/' + S.uid).update(body);
+  }).catch(() => { S.canWrite = false });
+}
+async function renderBoard(){
+  const box = $('board');
+  if (!S.db){ box.innerHTML = '<p class="note">The leaderboard appears for people who open this signed in to Claude.</p>'; return }
+  const ps = S.players.filter(p => p.n >= 1).sort((x, y) => (y.pts / y.n) - (x.pts / x.n) || y.n - x.n).slice(0, 10);
+  if (!ps.length){ box.innerHTML = '<p class="note">No shepherds yet. Answer a prompt to be the first.</p>'; return }
+  let names = {};
+  try { names = S.user && S.user.profiles ? await S.user.profiles(ps.map(p => p.id)) : {} } catch(e){}
+  box.innerHTML = '<p class="note" style="margin-top:0">Ranked by average points an answer</p>' + ps.map((p, i) => `<div class="row${p.id === S.uid ? ' me' : ''}"><span>${i + 1}</span><div>${esc((names[p.id] && names[p.id].name) || 'Someone')}${p.id === S.uid ? ' (you)' : ''} <em>${p.n} answers, ${p.gold} golden</em></div><span>${Math.round(p.pts / p.n)}</span></div>`).join('');
+}
+async function initShared(){
+  const [db, user, sample] = await Promise.all([use('db'), use('user'), use('sample')]);
+  S.sample = sample; aiNote();
+  if (sample) genBatch();
+  if (db && user){
+    S.db = db; S.user = user; $('shepBox').hidden = false;
+    try { S.uid = await user.id() } catch(e){}
+    let loaded = false;
+    const timer = setTimeout(() => { if (!loaded) $('board').innerHTML = '<p class="note">The leaderboard is taking a while to load.</p>' }, 10000);
+    db.collection('players').limit(800).onSnapshot(snap => {
+      loaded = true; clearTimeout(timer);
+      const tally = {}, players = [];
+      snap.docs.forEach(d => {
+        const v = d.data() || {}; players.push({id:d.id, pts:+v.pts || 0, n:+v.n || 0, gold:+v.gold || 0});
+        Object.entries(v.ans || {}).forEach(([qid, k]) => { const t = tally[qid] || (tally[qid] = {total:0, counts:{}}); t.total++; t.counts[k] = (t.counts[k] || 0) + 1 });
+      });
+      S.tally = tally; S.players = players; renderBoard();
+    }, () => { loaded = true; clearTimeout(timer); $('board').innerHTML = '<p class="note">Could not load the leaderboard right now.</p>' });
+    db.collection('bank').limit(1000).onSnapshot(snap => {
+      snap.docs.forEach(d => { const v = d.data(); if (v && v.prompt && Array.isArray(v.answers)){ const q = build(v.cat || 'Fresh', v.prompt, v.answers, true); if (q.id === d.id) addBase(q) } });
+      poolNote();
+    }, () => {});
+  } else renderBoard();
+}
+
+/* ---------- wiring ---------- */
+$('form').addEventListener('submit', e => { e.preventDefault(); if ($('ans').value.trim()) submit($('ans').value) });
+$('pass').onclick = () => submit('');
+$('nextBtn').onclick = () => advance();
+$('holdBtn').onclick = () => hold();
+$('keyBox').addEventListener('toggle', () => { if ($('keyBox').open && S.cd && !S.cd.held) hold() });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && (S.phase === 'reveal' || S.phase === 'summary') && !['nextBtn', 'holdBtn'].includes(document.activeElement.id)){ e.preventDefault(); advance() } });
+const sync = () => { ['Auto', 'Timer', 'Ai', 'Twist'].forEach(k => $('t' + k).setAttribute('aria-pressed', S.settings[k.toLowerCase()])); LS.set('settings', S.settings); aiNote() };
+$('setBtn').onclick = () => { $('sheet').hidden = false; sync() };
+$('closeSheet').onclick = () => { $('sheet').hidden = true };
+$('sheet').onclick = e => { if (e.target === $('sheet')) $('closeSheet').click() };
+$('tAuto').onclick = () => { S.settings.auto = !S.settings.auto; sync(); if (S.phase === 'reveal' || S.phase === 'summary'){ if (S.settings.auto) startCountdown(); else { stopCountdown(); $('holdBtn').hidden = true } } };
+$('tTimer').onclick = () => { S.settings.timer = !S.settings.timer; sync(); $('timer').hidden = !S.settings.timer; if (S.phase === 'ask'){ S.settings.timer ? startTimer() : cancelAnimationFrame(S.raf) } };
+$('tTwist').onclick = () => { S.settings.twist = !S.settings.twist; sync() };
+$('tAi').onclick = () => { S.settings.ai = !S.settings.ai; sync(); if (S.settings.ai) genBatch() };
+let armed = false;
+$('resetBtn').onclick = () => {
+  if (!armed){ armed = true; $('resetBtn').textContent = 'Tap again'; $('resetHint').textContent = 'This clears your local score and seen list.'; return }
+  armed = false; $('resetBtn').textContent = 'Reset'; $('resetHint').textContent = 'Clears score and seen questions on this device.';
+  S.run = freshRun(); S.seen = new Set(); saveRun(); stats(); $('sheet').hidden = true; nextQ();
+};
+
+function start(){
+  zones(); stats(); sync(); pips(); drawScene();
+  fetch('bank.txt').then(r => { if (!r.ok) throw 0; return r.text() }).then(txt => {
+    parseBank(txt).forEach(addBase);
+    LS.get('ai', []).forEach(o => { try { addBase(build(o.cat, o.prompt, o.answers, true)) } catch(e){} });
+    poolNote(); nextQ();
+  }).catch(() => { $('prompt').textContent = 'The question bank did not load. Refresh to try again.' });
+  initShared();
+  if ('serviceWorker' in navigator && location.protocol === 'https:' && !inClaude) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+let deferredInstall = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; $('installBtn').hidden = false });
+$('installBtn').onclick = async () => { if (!deferredInstall) return; deferredInstall.prompt(); try { await deferredInstall.userChoice } catch(e){} deferredInstall = null; $('installBtn').hidden = true };
+start();
+
+}
+</script>
+
+</body>
+</html>

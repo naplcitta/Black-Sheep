@@ -1,0 +1,17 @@
+{
+  "name": "Black Sheep",
+  "short_name": "Black Sheep",
+  "description": "Endless trivia where the rarest valid answer wins. Follow the herd, or be the black sheep.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#72c6ff",
+  "theme_color": "#72c6ff",
+  "categories": ["games", "entertainment", "education"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
