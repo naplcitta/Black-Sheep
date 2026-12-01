@@ -1,0 +1,554 @@
+[
+{
+"id": "q10zvmep",
+"c": "Food",
+"p": "Name a pasta shape",
+"n": 291
+},
+{
+"id": "qa6co0b",
+"c": "Food",
+"p": "Name a type of cheese",
+"n": 1275
+},
+{
+"id": "q17oyssx",
+"c": "Food",
+"p": "Name an Italian dessert",
+"n": 163
+},
+{
+"id": "qyv6ztd",
+"c": "Food",
+"p": "Name a fruit",
+"n": 3090
+},
+{
+"id": "q1opf4k6",
+"c": "Food",
+"p": "Name a vegetable",
+"n": 602
+},
+{
+"id": "q4r13nh",
+"c": "Food",
+"p": "Name a herb or spice",
+"n": 512
+},
+{
+"id": "qoau0ep",
+"c": "Food",
+"p": "Name a cocktail",
+"n": 690
+},
+{
+"id": "q3ou9p4",
+"c": "Animals",
+"p": "Name a breed of dog",
+"n": 906
+},
+{
+"id": "qt1aiko",
+"c": "Animals",
+"p": "Name a bird",
+"n": 11305
+},
+{
+"id": "qiajet8",
+"c": "Animals",
+"p": "Name a mammal",
+"n": 6036
+},
+{
+"id": "qme9lj",
+"c": "Animals",
+"p": "Name a type of shark",
+"n": 2028
+},
+{
+"id": "q1nf6tip",
+"c": "Canada",
+"p": "Name a Canadian province or territory",
+"n": 13
+},
+{
+"id": "q125oa0o",
+"c": "Canada",
+"p": "Name a Canadian city or town",
+"n": 12536
+},
+{
+"id": "q1q4wx7i",
+"c": "Canada",
+"p": "Name a Canadian prime minister",
+"n": 24
+},
+{
+"id": "q3npdy5",
+"c": "Sport",
+"p": "Name an NHL team that is, or was, based in Canada",
+"n": 14
+},
+{
+"id": "q1k7xsnr",
+"c": "Geography",
+"p": "Name a country in South America",
+"n": 12
+},
+{
+"id": "qxlupcw",
+"c": "Geography",
+"p": "Name a country that borders Italy",
+"n": 6
+},
+{
+"id": "q1k26par",
+"c": "Geography",
+"p": "Name one of Italy's 20 regions",
+"n": 20
+},
+{
+"id": "q1uel6d6",
+"c": "Geography",
+"p": "Name a city in Italy",
+"n": 7809
+},
+{
+"id": "q1rkdcxx",
+"c": "Geography",
+"p": "Name a capital city in Europe",
+"n": 53
+},
+{
+"id": "qyw3b0h",
+"c": "Geography",
+"p": "Name one of the Great Lakes",
+"n": 5
+},
+{
+"id": "qpvvmzd",
+"c": "Geography",
+"p": "Name a G7 country",
+"n": 7
+},
+{
+"id": "q1inxkkh",
+"c": "History",
+"p": "Name one of the Seven Wonders of the Ancient World",
+"n": 7
+},
+{
+"id": "q1sw6if2",
+"c": "History",
+"p": "Name a Roman emperor",
+"n": 106
+},
+{
+"id": "q18n48d5",
+"c": "History",
+"p": "Name a Greek god or goddess",
+"n": 893
+},
+{
+"id": "qmbm3lq",
+"c": "Science",
+"p": "Name a planet in our solar system",
+"n": 8
+},
+{
+"id": "q1yy904y",
+"c": "Science",
+"p": "Name a noble gas",
+"n": 7
+},
+{
+"id": "q14quq50",
+"c": "Science",
+"p": "Name an element on the periodic table",
+"n": 118
+},
+{
+"id": "q36gt2i",
+"c": "Science",
+"p": "Name a bone in the human body",
+"n": 56
+},
+{
+"id": "qysz8cm",
+"c": "Science",
+"p": "Name a constellation",
+"n": 88
+},
+{
+"id": "qb6zcl",
+"c": "Science",
+"p": "Name a type of cloud",
+"n": 32
+},
+{
+"id": "q1398w70",
+"c": "Language",
+"p": "Name a letter of the Greek alphabet",
+"n": 24
+},
+{
+"id": "qasu5xs",
+"c": "Language",
+"p": "Name a word that ends in \"-ology\"",
+"n": 809
+},
+{
+"id": "q1fy3dfr",
+"c": "Language",
+"p": "Name an official language of any country",
+"n": 92
+},
+{
+"id": "q1n4kgv3",
+"c": "Film",
+"p": "Name a Pixar feature film",
+"n": 31
+},
+{
+"id": "qvl4rya",
+"c": "Film",
+"p": "Name a Disney animated feature",
+"n": 63
+},
+{
+"id": "q5vf79c",
+"c": "Film",
+"p": "Name a film directed by Martin Scorsese",
+"n": 60
+},
+{
+"id": "qd4r31u",
+"c": "Film",
+"p": "Name a Christopher Nolan film",
+"n": 17
+},
+{
+"id": "qudc4kz",
+"c": "Film",
+"p": "Name a James Bond actor",
+"n": 9
+},
+{
+"id": "q1pkbcgu",
+"c": "Film",
+"p": "Name a film that won the Oscar for Best Picture",
+"n": 96
+},
+{
+"id": "q18huew5",
+"c": "TV",
+"p": "Name a character from The Simpsons",
+"n": 400
+},
+{
+"id": "q1b668s3",
+"c": "TV",
+"p": "Name a character from Friends",
+"n": 66
+},
+{
+"id": "q1gmlrat",
+"c": "Music",
+"p": "Name a member of the Beatles",
+"n": 8
+},
+{
+"id": "q1fovc7i",
+"c": "Music",
+"p": "Name a musical instrument",
+"n": 4485
+},
+{
+"id": "q1vndmd",
+"c": "Music",
+"p": "Name an Italian singer or band",
+"n": 7180
+},
+{
+"id": "q103t3yr",
+"c": "Music",
+"p": "Name a dance style",
+"n": 3552
+},
+{
+"id": "q4cduyy",
+"c": "Sport",
+"p": "Name an Olympic sport",
+"n": 60
+},
+{
+"id": "q1iv7a9p",
+"c": "Sport",
+"p": "Name a country that has won the men's FIFA World Cup",
+"n": 8
+},
+{
+"id": "q189icru",
+"c": "Sport",
+"p": "Name a club that has won the Serie A title",
+"n": 17
+},
+{
+"id": "qiyz4n2",
+"c": "Sport",
+"p": "Name a Juventus player, past or present",
+"n": 1109
+},
+{
+"id": "q1onercn",
+"c": "Sport",
+"p": "Name a player who has won the Ballon d'Or",
+"n": 49
+},
+{
+"id": "q1bsbneb",
+"c": "Sport",
+"p": "Name an NBA team, past or present",
+"n": 46
+},
+{
+"id": "q1ahimz5",
+"c": "Everyday",
+"p": "Name a kitchen utensil",
+"n": 865
+},
+{
+"id": "q19vd2rt",
+"c": "Everyday",
+"p": "Name a board game",
+"n": 4421
+},
+{
+"id": "q167oi1r",
+"c": "Everyday",
+"p": "Name a social media app or site, past or present",
+"n": 774
+},
+{
+"id": "qdmbngk",
+"c": "Everyday",
+"p": "Name a car brand",
+"n": 5241
+},
+{
+"id": "q12u8g5c",
+"c": "Everyday",
+"p": "Name a fast food chain",
+"n": 785
+},
+{
+"id": "q1df003p",
+"c": "Art",
+"p": "Name a famous painter",
+"n": 5897
+},
+{
+"id": "q1wadwbo",
+"c": "Film",
+"p": "Name a superhero",
+"n": 1031
+},
+{
+"id": "qfdz12e",
+"c": "Film",
+"p": "Name one of the Seven Dwarfs",
+"n": 7
+},
+{
+"id": "q1wjb4o9",
+"c": "Literature",
+"p": "Name a Shakespeare play",
+"n": 36
+},
+{
+"id": "q1daybfa",
+"c": "Literature",
+"p": "Name a Harry Potter book",
+"n": 7
+},
+{
+"id": "q11dr4rn",
+"c": "Science",
+"p": "Name a colour of the rainbow",
+"n": 7
+},
+{
+"id": "qpneezc",
+"c": "Geography",
+"p": "Name a country in Africa",
+"n": 54
+},
+{
+"id": "q9hc21c",
+"c": "Geography",
+"p": "Name a country in Asia",
+"n": 50
+},
+{
+"id": "qsj72jm",
+"c": "Geography",
+"p": "Name a country in Europe",
+"n": 50
+},
+{
+"id": "q1jhy7rj",
+"c": "Geography",
+"p": "Name a country in North America, Central America or the Caribbean",
+"n": 23
+},
+{
+"id": "q6rv2ci",
+"c": "Geography",
+"p": "Name a country in Oceania",
+"n": 14
+},
+{
+"id": "qrzrhps",
+"c": "Geography",
+"p": "Name a US state",
+"n": 50
+},
+{
+"id": "q1j1cz9r",
+"c": "Geography",
+"p": "Name the capital city of any country",
+"n": 195
+},
+{
+"id": "q2rdh6l",
+"c": "History",
+"p": "Name a US president",
+"n": 45
+},
+{
+"id": "q13cla7w",
+"c": "Sport",
+"p": "Name an NFL team",
+"n": 41
+},
+{
+"id": "qog0cpj",
+"c": "Sport",
+"p": "Name an MLB team",
+"n": 40
+},
+{
+"id": "qy83gze",
+"c": "Sport",
+"p": "Name a Premier League club, past or present",
+"n": 51
+},
+{
+"id": "qz4brcv",
+"c": "Sport",
+"p": "Name a sport",
+"n": 884
+},
+{
+"id": "q13xint8",
+"c": "Science",
+"p": "Name a dinosaur",
+"n": 2202
+},
+{
+"id": "qsmj5qz",
+"c": "Animals",
+"p": "Name an insect",
+"n": 5920
+},
+{
+"id": "qc3ehiz",
+"c": "Everyday",
+"p": "Name a colour",
+"n": 1087
+},
+{
+"id": "qalxr0",
+"c": "Food",
+"p": "Name a type of bread",
+"n": 1091
+},
+{
+"id": "q15ahn19",
+"c": "Animals",
+"p": "Name a mythical creature",
+"n": 5394
+},
+{
+"id": "q1tzkbyj",
+"c": "Film",
+"p": "Name a Star Wars character",
+"n": 549
+},
+{
+"id": "q1e4fs8b",
+"c": "Everyday",
+"p": "Name a video game console",
+"n": 1681
+},
+{
+"id": "q1s1p52e",
+"c": "Everyday",
+"p": "Name a piece of furniture",
+"n": 1669
+},
+{
+"id": "qf33hf1",
+"c": "Everyday",
+"p": "Name a type of shoe",
+"n": 467
+},
+{
+"id": "q8ixvyh",
+"c": "Science",
+"p": "Name a gemstone",
+"n": 440
+},
+{
+"id": "qhvqszo",
+"c": "Language",
+"p": "Name a word that rhymes with \"cat\"",
+"n": 71
+},
+{
+"id": "qhvrkui",
+"c": "Language",
+"p": "Name a word that rhymes with \"day\"",
+"n": 281
+},
+{
+"id": "q19pbjv8",
+"c": "Film",
+"p": "Name a Marvel Cinematic Universe film",
+"n": 38
+},
+{
+"id": "q1lkkpri",
+"c": "Everyday",
+"p": "Name a programming language",
+"n": 1826
+},
+{
+"id": "q1hebfyg",
+"c": "History",
+"p": "Name a famous scientist",
+"n": 5755
+},
+{
+"id": "q5pb9mm",
+"c": "Food",
+"p": "Name a chocolate bar or candy",
+"n": 698
+},
+{
+"id": "qti8g29",
+"c": "Everyday",
+"p": "Name an item of clothing",
+"n": 5525
+}
+]

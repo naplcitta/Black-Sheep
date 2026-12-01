@@ -22,7 +22,7 @@
 --sky1:light-dark(#72c6ff,#151d3d);--sky2:light-dark(#dcf2ff,#3b4479);--hill1:light-dark(#b3e09a,#2c4a3a);--hill2:light-dark(#8fcd75,#24402f);--tree:light-dark(#5aa64c,#1d3626);
 --g1:light-dark(#5cbb52,#2a6a33);--g2:light-dark(#52b049,#245e2c);--wood:#b5824c;--barn:#d6402b;--bad:#e0302a;
 --card:light-dark(#ffffff,#1a1f2e);--soft:light-dark(#f1f6f1,#232a3b);
---herd:light-dark(#8d969c,#7d8893);--stray:#c08537;--wander:#4f7093;--black:light-dark(#18181d,#000000);--golden:#e5a300;--miss:light-dark(#c3cbd1,#4a5262);
+--herd:light-dark(#8d969c,#7d8893);--stray:#b98a3e;--wander:#4f9a4a;--lone:#4f7093;--black:light-dark(#18181d,#000000);--silver:#7f8e9c;--golden:#e5a300;--miss:light-dark(#c3cbd1,#4a5262);
 --display:"Lilita One","Arial Rounded MT Bold",system-ui,sans-serif;--text:"Baloo 2",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -99,7 +99,10 @@ form{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 .crowd b em{font-style:normal;color:var(--muted);margin-left:6px;font-size:14px}
 details{margin-top:14px;background:var(--soft);border-radius:18px;padding:10px 18px}
 summary{cursor:pointer;font-weight:800}
+#keyFind{width:100%;margin-top:10px;font:600 17px var(--text);padding:9px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);outline:none}
+#keyFind:focus{border-color:var(--ink)}
 .keygrid{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.keygrid b em{font-style:normal;color:var(--muted);font-size:13px;margin-left:4px}
 .keygrid b{font-weight:600;font-size:15px;padding:2px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
 .sumgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px}
 .sumgrid div{background:var(--soft);border-radius:18px;padding:12px 14px}
@@ -108,11 +111,11 @@ summary{cursor:pointer;font-weight:800}
 .below{padding-top:34px;padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;border-top:2px solid var(--line);padding-top:30px}
 .zones{display:grid;gap:8px;margin-top:12px}
-.zones div{display:grid;grid-template-columns:44px 130px minmax(0,1fr);gap:0 10px;align-items:center}
+.zones div{display:grid;grid-template-columns:44px 140px minmax(0,1fr);gap:0 10px;align-items:center}
 .zones svg{width:44px;height:34px}
 .zones b{font:400 19px var(--display)}
 .zones span{color:var(--muted);font-size:15px}
-.flock{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.flock{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .flock div{background:var(--soft);border-radius:18px;padding:10px 4px 8px;text-align:center}
 .flock svg{width:46px;height:36px;display:block;margin:0 auto}
 .flock b{display:block;font:400 28px/1.1 var(--display);font-variant-numeric:tabular-nums}
@@ -127,7 +130,7 @@ summary{cursor:pointer;font-weight:800}
 .tog::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
 .tog[aria-pressed=true]{background:#3c9a3a}.tog[aria-pressed=true]::after{left:26px}
 .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;font-size:15px;font-weight:700;z-index:6;max-width:calc(100% - 32px)}
-@media(max-width:640px){.runs,.cols{grid-template-columns:minmax(0,1fr)}.zones div{grid-template-columns:44px minmax(0,1fr)}.zones span{grid-column:2}.pill{padding:4px 10px;font-size:14px}.fig{margin-top:-18px}.count{width:64px;height:64px;font-size:40px;line-height:64px;top:-28px;margin-left:-32px}}
+@media(max-width:640px){.flock{grid-template-columns:repeat(4,minmax(0,1fr))}.runs,.cols{grid-template-columns:minmax(0,1fr)}.zones div{grid-template-columns:44px minmax(0,1fr)}.zones span{grid-column:2}.pill{padding:4px 10px;font-size:14px}.fig{margin-top:-18px}.count{width:64px;height:64px;font-size:40px;line-height:64px;top:-28px;margin-left:-32px}}
 @media(prefers-reduced-motion:reduce){.card.shake{animation:none}.count.bump{animation:none}}
 </style>
 </head>
@@ -180,10 +183,10 @@ summary{cursor:pointer;font-weight:800}
 
 <section class="band after" id="after" hidden>
   <div class="wrap">
-    <h3>The 3 sheep that ran farthest</h3>
+    <h3>Golden Fleece answers you could have given</h3>
     <div class="runs" id="niche"></div>
     <div class="crowd" id="crowd"></div>
-    <details id="keyBox"><summary id="keySum">Full answer key</summary><div class="keygrid" id="keyAll"></div></details>
+    <details id="keyBox"><summary id="keySum">Full answer key</summary><input id="keyFind" placeholder="Type to search the answer key" aria-label="Search the answer key" autocomplete="off"><div class="keygrid" id="keyAll"></div><p class="note" id="keyMore"></p></details>
   </div>
 </section>
 
@@ -218,12 +221,15 @@ summary{cursor:pointer;font-weight:800}
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const TIERS = [
-  {k:'golden', name:'Golden Sheep', pts:100, max:0.3, wool:'#f5c018', face:'#4a3410', line:'The golden sheep. Almost nobody says that.'},
-  {k:'black', name:'Black Sheep', pts:85, max:1.5, wool:'#26262c', face:'#111114', line:'Way off from the flock. Very few people say that.'},
-  {k:'wander', name:'Wanderer', pts:60, max:5, wool:'#b7c1c9', face:'#2f3438', line:'Out on its own. Not many people go there.'},
-  {k:'stray', name:'Stray', pts:30, max:15, wool:'#f0dfbf', face:'#3d2f25', line:'Wandered off a little. A few others followed.'},
-  {k:'herd', name:'Herd', pts:10, max:1e9, wool:'#fbfaf5', face:'#3a2f2a', line:'Stayed with the flock. Everyone says that one.'}
+  {k:'golden', name:'Golden Fleece', pts:100, max:0.04, wool:'#f5c018', face:'#4a3410', line:'The Golden Fleece. Almost nobody alive says that.'},
+  {k:'silver', name:'Silver Fleece', pts:85, max:0.15, wool:'#d3dae1', face:'#39424b', line:'A true deep cut. Hardly anyone goes there.'},
+  {k:'black', name:'Black Sheep', pts:65, max:0.5, wool:'#26262c', face:'#111114', line:'Way off from the flock. Very few people say that.'},
+  {k:'lone', name:'Lone Ram', pts:45, max:1.5, wool:'#a99c8c', face:'#2a2420', line:'Off on its own. Not many go this way.'},
+  {k:'wander', name:'Wanderer', pts:30, max:4, wool:'#e6d6b6', face:'#3d2f25', line:'A decent stretch from the flock. A few others got here too.'},
+  {k:'stray', name:'Stray', pts:15, max:10, wool:'#f4ecdc', face:'#3d2f25', line:'Wandered off a little. Plenty of others followed.'},
+  {k:'herd', name:'Herd', pts:5, max:1e9, wool:'#fbfaf5', face:'#3a2f2a', line:'Stayed with the flock. Everyone says that one.'}
 ];
+const HERD = TIERS[TIERS.length - 1];
 const tierOf = p => TIERS.find(t => p < t.max);
 const SET = 7, SECS = 30, PMAX = 40, PMIN = 0.002, AUTO_MS = 6500;
 const metres = p => Math.round(3 + 97 * Math.min(1, Math.max(0, Math.log10(PMAX / p) / Math.log10(PMAX / PMIN))));
@@ -249,7 +255,7 @@ function sheep(wool, face, opt = {}){
     ${sparkle ? '<g fill="#fff"><path d="M-18 -30l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/><path d="M22 -34l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/><path d="M2 -38l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/></g>' : ''}
   </g>`;
 }
-const tierSheep = (t, opt) => sheep(t.wool, t.face, {...opt, sparkle:opt.sparkle ?? t.k === 'golden'});
+const tierSheep = (t, opt) => sheep(t.wool, t.face, {...opt, sparkle:opt.sparkle ?? (t.k === 'golden' || t.k === 'silver')});
 
 /* ---------- answer matching ---------- */
 const hash = s => { let h = 5381; for (const c of s) h = ((h << 5) + h + c.charCodeAt(0)) >>> 0; return h.toString(36) };
@@ -267,35 +273,26 @@ const lev = (a, b) => {
   return prev[b.length];
 };
 const digits = s => s.replace(/\D/g, '');
-function build(cat, prompt, answers){
-  const q = {id:'q' + hash(prompt), cat, prompt, answers:[], idx:new Map()};
-  answers.forEach(a => {
-    const ans = {a:a.a, names:[a.a, ...a.alt], p:Math.max(0.001, Math.min(60, +a.p || 0.05)), k:norm(a.a)};
+/* a prompt's answer file: {id, c, p, a:[[name, percent, [aliases]], ...]} */
+function build(d){
+  const q = {id:d.id, cat:d.c, prompt:d.p, answers:[], idx:new Map()};
+  d.a.forEach(([name, p, alt]) => {
+    const ans = {a:name, names:[name, ...(alt || [])], p:Math.max(0.001, Math.min(60, +p || 0.05)), k:norm(name)};
     q.answers.push(ans);
     ans.names.forEach(n => forms(norm(n)).forEach(k => { if (k && !q.idx.has(k)) q.idx.set(k, ans) }));
   });
   return q;
 }
-function parseBank(txt){
-  return txt.split('\n').map(l => l.trim()).filter(Boolean).map(l => {
-    const [cat, prompt, list] = l.split(' ~ ');
-    const answers = list.split(' | ').map(x => { const i = x.lastIndexOf('='); const names = x.slice(0, i).split('/'); return {a:names[0], alt:names.slice(1), p:parseFloat(x.slice(i + 1))} });
-    return build(cat, prompt, answers);
-  });
+const loaded = new Map();
+function loadQ(id){
+  if (!loaded.has(id)) loaded.set(id, fetch(`data/q/${id}.json`).then(r => { if (!r.ok) throw 0; return r.json() }).then(build).catch(e => { loaded.delete(id); throw e }));
+  return loaded.get(id);
 }
-/* sure match: exact, plural, doubled letters, or one small typo */
+/* sure match: the exact name or an alias, ignoring case, accents, plurals and doubled letters */
 function match(q, text){
   const k = norm(text); if (!k) return null;
   for (const f of forms(k)) if (q.idx.has(f)) return q.idx.get(f);
-  let best = null, bd = 9;
-  for (const [ak, a] of q.idx){
-    if (digits(ak) !== digits(k)) continue;
-    const tol = k.length >= 9 ? 2 : k.length >= 4 ? 1 : 0;
-    if (!tol) continue;
-    const d = lev(k, ak);
-    if (d <= tol && d < bd){ bd = d; best = a }
-  }
-  return best;
+  return null;
 }
 /* close enough to ask "did you mean" */
 function suggest(q, text){
@@ -306,7 +303,7 @@ function suggest(q, text){
     let d = lev(k, ak);
     if (d > tol && k.length >= 4 && (ak.startsWith(k) || (ak.includes(k) && k.length >= 5))) d = tol;
     if (d > tol && k.length >= 5 && ak.length > k.length && lev(k, ak.slice(0, k.length)) <= 1) d = tol;
-    if (d <= tol && d < bd){ bd = d; best = a }
+    if (d <= tol && (d < bd || (d === bd && a.p > best.p))){ bd = d; best = a }
   }
   return best;
 }
@@ -324,16 +321,24 @@ if (!S.run.tiers) S.run.tiers = {};
 const saveRun = () => { LS.set('run', S.run); LS.set('seen', [...S.seen].slice(-2000)) };
 
 /* ---------- question flow ---------- */
-function pick(){
-  let fresh = S.pool.filter(q => !S.seen.has(q.id));
+function pick(peek){
+  if (peek && S.next) return S.next;
+  let fresh = S.pool.filter(q => !S.seen.has(q.id) && (!S.cur || q.id !== S.cur.id));
   if (!fresh.length){ S.seen = new Set(S.cur ? [S.cur.id] : []); fresh = S.pool.filter(q => !S.seen.has(q.id)); toast('You have played every prompt. Reshuffling the flock.') }
-  return fresh[Math.floor(Math.random() * fresh.length)];
+  if (!peek && S.next && fresh.includes(S.next)){ const n = S.next; S.next = null; return n }
+  const q = fresh[Math.floor(Math.random() * fresh.length)];
+  if (peek) S.next = q;
+  return q;
 }
-function nextQ(){
+async function nextQ(){
   stopCountdown();
   if (S.run.setQ >= SET){ showSummary(); return }
-  const q = pick(); if (!q) return;
+  const meta = pick(); if (!meta) return;
+  S.phase = 'load'; $('prompt').textContent = meta.p; $('cat').textContent = meta.c;
+  let q;
+  try { q = await loadQ(meta.id) } catch(e){ $('prompt').textContent = 'That prompt did not load. Check your connection.'; S.phase = 'reveal'; $('ctrl').hidden = false; return }
   S.cur = q; S.seen.add(q.id); S.phase = 'ask'; S.tried = new Set(); S.sug = null; S.lastCount = null; saveRun();
+  S.next = null; const nx = pick(true); if (nx) loadQ(nx.id).catch(() => {});
   $('cat').textContent = q.cat; $('prompt').textContent = q.prompt;
   ['resArea', 'sumArea', 'ctrl', 'after', 'sugArea', 'count'].forEach(i => $(i).hidden = true);
   $('askArea').hidden = false; $('form').hidden = false;
@@ -420,7 +425,7 @@ function finish(a, why){
   const r = S.run;
   r.score += pts; r.n++; r.setQ++; r.setScore += pts;
   r.setRuns.push({k:tier ? tier.k : 'miss', m, a:a ? a.a : null});
-  r.streak = pts >= 60 ? r.streak + 1 : 0;
+  r.streak = pts >= 65 ? r.streak + 1 : 0;
   r.tiers[tier ? tier.k : 'miss'] = (r.tiers[tier ? tier.k : 'miss'] || 0) + 1;
   if (tier && tier.k === 'golden') r.gold++;
   if (a && m > r.bestM){ r.bestM = m; r.best = {a:a.a, m, prompt:q.prompt} }
@@ -436,29 +441,39 @@ function showResult(){
   $('dist').innerHTML = a ? '<span id="distN">0</span><small>m</small>' : '0<small>m</small>';
   $('dist').style.color = a ? (tier.k === 'herd' ? 'var(--muted)' : col(tier.k)) : 'var(--muted)';
   $('badge').style.background = col(tier ? tier.k : 'miss');
-  const t = tier || TIERS[4];
+  const t = tier || HERD;
   $('badgeSheep').innerHTML = sheep(t.wool, t.face, {shadow:false});
   $('badgeTxt').textContent = tier ? `${tier.name} +${pts}` : (why === 'time' ? "Time's up +0" : 'Passed +0');
   $('resLine').innerHTML = a ? `<b>${esc(a.a)}.</b> ${esc(tier.line)}` : (why === 'time' ? 'Your sheep never left the pen.' : 'Your sheep stayed home this time.');
   pips();
   const sorted = q.answers.map(x => ({x, m:metres(x.p)})).sort((u, v) => v.m - u.m || u.x.p - v.x.p);
-  $('niche').innerHTML = sorted.slice(0, 3).map(({x, m}) => { const tt = tierOf(x.p); return `<div class="rcard"><b>${m} m</b><svg viewBox="-22 -38 46 40">${tierSheep(tt, {shadow:false})}</svg><div>${esc(x.a)}${x === a ? ' (you!)' : ''}</div><span>${esc(tt.name)}, ${esc(oneIn(x.p))}</span></div>` }).join('');
+  const gold = sorted.filter(o => o.x.p < 0.04).sort((u, v) => v.x.p - u.x.p);
+  const best3 = (gold.length >= 3 ? gold : sorted).slice(0, 3);
+  $('niche').innerHTML = best3.map(({x, m}) => { const tt = tierOf(x.p); return `<div class="rcard"><b>${m} m</b><svg viewBox="-22 -38 46 40">${tierSheep(tt, {shadow:false})}</svg><div>${esc(x.a)}${x === a ? ' (you!)' : ''}</div><span>${esc(tt.name)}, ${esc(oneIn(x.p))}</span></div>` }).join('');
   $('crowd').innerHTML = '<span>Where the herd went</span>' + sorted.slice(-4).reverse().map(({x, m}) => `<b>${esc(x.a)}<em>${m} m</em></b>`).join('');
-  $('keySum').textContent = `See all ${q.answers.length} valid answers`;
-  $('keyAll').innerHTML = q.answers.slice().sort((x, y) => x.a.localeCompare(y.a)).map(x => `<b>${esc(x.a)}</b>`).join('');
+  $('keySum').textContent = `Search all ${q.answers.length.toLocaleString('en-CA')} valid answers`;
+  $('keyFind').value = ''; renderKey();
   $('keyBox').open = false; $('after').hidden = false;
   $('nextTxt').textContent = S.run.setQ >= SET ? 'See the set' : 'Next question';
+}
+function renderKey(){
+  const q = S.cur; if (!q) return;
+  const f = norm($('keyFind').value);
+  const list = (f ? q.answers.filter(x => x.names.some(n => norm(n).includes(f))) : q.answers.slice().sort((x, y) => y.p - x.p));
+  const shown = list.slice(0, 240);
+  $('keyAll').innerHTML = shown.map(x => `<b>${esc(x.a)} <em>${metres(x.p)} m</em></b>`).join('');
+  $('keyMore').textContent = list.length > shown.length ? `Showing ${shown.length} of ${list.length.toLocaleString('en-CA')}. Search to find the rest.` : (f && !list.length ? 'Nothing in the key matches that.' : '');
 }
 function oneIn(p){ const n = 100 / p; if (n < 1.6) return 'most people say it'; const r = n < 100 ? Math.round(n) : Number(n.toPrecision(2)); return 'about 1 in ' + r.toLocaleString('en-CA') }
 
 function showSummary(){
   S.phase = 'summary'; cancelAnimationFrame(S.raf);
   const r = S.run, far = r.setRuns.reduce((b, t) => t.a && t.m > (b ? b.m : -1) ? t : b, null);
-  const golds = r.setRuns.filter(t => t.k === 'golden').length, blacks = r.setRuns.filter(t => t.k === 'black').length;
+  const golds = r.setRuns.filter(t => t.k === 'golden').length, blacks = r.setRuns.filter(t => t.k === 'silver').length;
   $('cat').textContent = `Set ${r.setNo} done`;
   $('prompt').textContent = golds >= 2 ? 'A golden flock. Nobody thinks like you.' : r.setScore >= 400 ? 'Proper black sheep energy.' : r.setScore >= 250 ? 'Some strays. Run further.' : 'Too much herd. Think sideways.';
   ['askArea', 'resArea', 'after', 'count'].forEach(i => $(i).hidden = true);
-  $('sumArea').innerHTML = `<div class="sumgrid"><div><b>${r.setScore}</b><span>points this set, of ${SET * 100}</span></div><div><b>${golds} + ${blacks}</b><span>golden and black sheep</span></div><div><b>${far ? far.m + ' m' : '0 m'}</b><span>${far ? 'farthest: ' + esc(far.a) : 'nobody left the pen'}</span></div></div><div class="ctrl"><button class="btn ghost" id="shareBtn" type="button">Share this set</button></div>`;
+  $('sumArea').innerHTML = `<div class="sumgrid"><div><b>${r.setScore}</b><span>points this set, of ${SET * 100}</span></div><div><b>${golds} + ${blacks}</b><span>golden and silver fleeces</span></div><div><b>${far ? far.m + ' m' : '0 m'}</b><span>${far ? 'farthest: ' + esc(far.a) : 'nobody left the pen'}</span></div></div><div class="ctrl"><button class="btn ghost" id="shareBtn" type="button">Share this set</button></div>`;
   $('shareBtn').onclick = () => shareSet(r.setNo, r.setScore, golds, blacks, far);
   $('sumArea').hidden = false; $('ctrl').hidden = false; $('nextTxt').textContent = 'Next set';
   pips(); S.scene = {m:null, tier:null, landed:false}; drawScene();
@@ -466,7 +481,7 @@ function showSummary(){
 }
 async function shareSet(no, score, golds, blacks, far){
   if (S.cd && !S.cd.held) hold();
-  const text = `Black Sheep, set ${no}: ${score} of ${SET * 100} points, ${golds} golden and ${blacks} black sheep.${far ? ` Farthest run: ${far.a}, ${far.m} m.` : ''} Can you think less like the herd?`;
+  const text = `Black Sheep, set ${no}: ${score} of ${SET * 100} points, ${golds} golden and ${blacks} silver fleeces.${far ? ` Farthest run: ${far.a}, ${far.m} m.` : ''} Can you think less like the herd?`;
   const url = /^https?:/.test(location.href) ? location.href.split('#')[0] : '';
   try { if (navigator.share){ await navigator.share({title:'Black Sheep', text, url:url || undefined}); return } } catch(e){ if (e && e.name === 'AbortError') return }
   try { await navigator.clipboard.writeText(url ? text + ' ' + url : text); toast('Copied. Paste it to your friends.') } catch(e){ toast(text) }
@@ -517,12 +532,12 @@ function drawScene(){
   for (let i = 0; i < W / 9; i++){ const fx = rnd() * W, fy = hz + 24 + rnd() * (H - hz - 30); o += `<circle cx="${fx}" cy="${fy}" r="1.6" fill="${rnd() < .5 ? '#fff' : '#ffe14d'}" opacity=".8"/>` }
   const step = W < 520 ? 25 : 10;
   for (let m = step; m <= 100; m += step) o += `<text x="${xm(m)}" y="${gy + 27}" text-anchor="middle" font-size="15" font-family="Lilita One, sans-serif" fill="#fff" opacity=".85">${m}${m === 100 ? ' m' : ''}</text>`;
-  const b = [15, 5, 1.5, 0.3].map(metres), ks = ['stray', 'wander', 'black', 'golden'];
-  b.forEach((m, i) => {
-    const fx = xm(m), t = TIERS.find(x => x.k === ks[i]);
+  const fl = TIERS.slice(0, -1).reverse();
+  fl.forEach((t, i) => {
+    const fx = xm(metres(t.max));
     o += `<line x1="${fx}" x2="${fx}" y1="${gy - 46}" y2="${gy + 6}" stroke="var(--wood)" stroke-width="3" stroke-linecap="round"/><path d="M${fx + 1} ${gy - 46} l18 6 l-18 6z" fill="${col(t.k)}"/>`;
-    const nx = i < 3 ? xm(b[i + 1]) : xEnd + 28;
-    if (nx - fx > 84) o += `<text x="${fx + 5}" y="${gy - 52}" font-size="15" font-family="Lilita One, sans-serif" fill="#fff" stroke="rgba(0,40,20,.45)" stroke-width="3" paint-order="stroke">${t.name}</text>`;
+    const nx = i < fl.length - 1 ? xm(metres(fl[i + 1].max)) : xEnd + 28;
+    if (nx - fx > t.name.length * 8.5 + 8) o += `<text x="${fx + 5}" y="${gy - 52}" font-size="15" font-family="Lilita One, sans-serif" fill="#fff" stroke="rgba(0,40,20,.45)" stroke-width="3" paint-order="stroke">${t.name}</text>`;
   });
   const fy0 = gy - 30, nF = W < 520 ? 4 : 6;
   for (let i = 0; i < nF; i++){ const sx = 24 + (penR - 56) * (i / (nF - 1)) + (rnd() - .5) * 10, sy = fy0 + 4 + (i % 2) * 14 + rnd() * 6; o += sheep('#fbfaf5', '#3a2f2a', {x:sx, y:sy, s:.8 + rnd() * .12}) }
@@ -530,7 +545,7 @@ function drawScene(){
   o += `<rect x="4" y="${gy - 24}" width="${penR - 2}" height="4" rx="2" fill="var(--wood)"/><rect x="4" y="${gy - 10}" width="${penR - 2}" height="4" rx="2" fill="var(--wood)"/>`;
   const runs = S.run.setRuns, live = S.phase === 'reveal' ? runs.length - 1 : runs.length;
   runs.forEach((t, i) => { if (i < live && t.a){ const tt = TIERS.find(x => x.k === t.k); o += tierSheep(tt, {x:xm(t.m), y:gy - 4 - (i % 3) * 7, s:.55, sparkle:false}) } });
-  const tier = S.scene.tier || TIERS[4], landed = S.scene.landed && S.scene.m != null;
+  const tier = S.scene.tier || HERD, landed = S.scene.landed && S.scene.m != null;
   const sx = landed ? xm(S.scene.m) : penR + 6;
   o += tierSheep(tier, {id:'me', x:sx, y:gy + 2, s:1.05, sparkle:landed && tier.k === 'golden'});
   if (landed && S.last && S.last.a){
@@ -543,7 +558,7 @@ const ro = new ResizeObserver(() => { if (!S.flying) drawScene() }); ro.observe(
 
 function run(m, tier, done){
   cancelAnimationFrame(S.anim);
-  S.scene = {m, tier:tier || TIERS[4], landed:false}; drawScene();
+  S.scene = {m, tier:tier || HERD, landed:false}; drawScene();
   if (m == null){ done && done(); return }
   const {gy, xm, penR} = G, me = $('me'), legs = $('meL');
   const xs = penR + 6, xl = xm(m), dur = 500 + m * 16;
@@ -568,12 +583,12 @@ function stats(){
   $('sGold').textContent = S.run.gold; $('goldPill').classList.toggle('gold', S.run.gold > 0);
   $('sStreak').textContent = S.run.streak;
   const t = S.run.tiers, r = S.run;
-  $('flock').innerHTML = [...TIERS].reverse().map(x => `<div><svg viewBox="-22 -38 46 40">${tierSheep(x, {shadow:false})}</svg><b>${t[x.k] || 0}</b><span>${x.name.replace(' Sheep', '')}</span></div>`).join('');
+  $('flock').innerHTML = [...TIERS].reverse().map(x => `<div><svg viewBox="-22 -38 46 40">${tierSheep(x, {shadow:false})}</svg><b>${t[x.k] || 0}</b><span>${x.name.replace(' Sheep', '').replace(' Fleece', '')}</span></div>`).join('');
   $('flockLine').textContent = r.n ? `${r.n} answer${r.n === 1 ? '' : 's'}, ${Math.round(r.score / r.n)} points on average.${r.best ? ` Farthest run: ${r.best.a}, ${r.best.m} m.` : ''}` : 'Every answer adds a sheep to your flock.';
 }
 function zones(){
-  const b = [15, 5, 1.5, 0.3].map(metres);
-  const rng = [`under ${b[0]} m`, `${b[0]} to ${b[1]} m`, `${b[1]} to ${b[2]} m`, `${b[2]} to ${b[3]} m`, `${b[3]} m and beyond`];
+  const up = [...TIERS].reverse(), b = up.slice(1).map(t => metres(t.max));
+  const rng = up.map((t, i) => i === 0 ? `under ${b[0]} m` : i === up.length - 1 ? `${b[i - 1]} m and beyond` : `${b[i - 1]} to ${b[i]} m`);
   $('zones').innerHTML = [...TIERS].reverse().map((t, i) => `<div><svg viewBox="-22 -38 46 40">${tierSheep(t, {shadow:false})}</svg><b>${t.name}</b><span>${t.pts} points, runs ${rng[i]}</span></div>`).join('');
   $('logoSheep').innerHTML = sheep('#26262c', '#111114', {shadow:false});
 }
@@ -587,6 +602,7 @@ $('sugYes').onclick = () => sugAnswer(true);
 $('sugNo').onclick = () => sugAnswer(false);
 $('nextBtn').onclick = () => advance();
 $('holdBtn').onclick = () => hold();
+$('keyFind').addEventListener('input', renderKey);
 $('keyBox').addEventListener('toggle', () => { if ($('keyBox').open && S.cd && !S.cd.held) hold() });
 document.addEventListener('keydown', e => {
   if (e.key !== 'Enter') return;
@@ -610,9 +626,9 @@ $('installBtn').onclick = async () => { if (!deferredInstall) return; deferredIn
 
 function start(){
   zones(); stats(); sync(); pips(); drawScene();
-  fetch('bank.txt').then(r => { if (!r.ok) throw 0; return r.text() }).then(txt => {
-    S.pool = parseBank(txt);
-    $('poolNote').textContent = `${S.pool.length} prompts in the flock, with ${S.pool.reduce((s, q) => s + q.answers.length, 0).toLocaleString('en-CA')} valid answers between them.`;
+  fetch('data/index.json').then(r => { if (!r.ok) throw 0; return r.json() }).then(idx => {
+    S.pool = idx;
+    $('poolNote').textContent = `${S.pool.length} prompts in the flock, with ${S.pool.reduce((s, q) => s + q.n, 0).toLocaleString('en-CA')} valid answers between them.`;
     nextQ();
   }).catch(() => { $('prompt').textContent = 'The question bank did not load. Refresh to try again.' });
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
